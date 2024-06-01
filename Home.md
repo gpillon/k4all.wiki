@@ -6,6 +6,6 @@ This repository is dedicated to documenting and guiding the setup and configurat
 
 ## What You Will Find in This Wiki
 - **[MetalLB Configuration](MetalLB-Configuration)**: Instructions for configuring MetalLB to manage Load Balancers in your cluster.
-- **[Multus with OVS CNI Configuration](Multus-with-OVS-CNI-Configuration)**: Guides on how to implement advanced virtual networking with Multus and OVS CNI.
+- **[Creating a VLAN with OVS CNI](Creating-a-VLAN-with-OVS-CNI)**: Guides on how to implement advanced virtual networking with Multus and OVS CNI.
 
 We hope these resources help you maximize your home Kubernetes cluster!
