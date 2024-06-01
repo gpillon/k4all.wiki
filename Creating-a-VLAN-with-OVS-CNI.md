@@ -4,6 +4,7 @@ To configure a VLAN, you first need to create a NetworkAttachmentDefinition that
 apiVersion: "k8s.cni.cncf.io/v1"
 kind: NetworkAttachmentDefinition
 metadata:
+  namespace: default
   name: ovs-net-vlan100
 spec:
   config: '{
