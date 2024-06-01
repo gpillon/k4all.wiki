@@ -10,7 +10,7 @@ spec:
   config: '{
       "cniVersion": "0.3.1",
       "type": "ovs",
-      "bridge": "br0",
+      "bridge": "ovs-bridge",
       "vlan": 100
     }'
 ```
