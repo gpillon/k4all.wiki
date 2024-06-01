@@ -1,0 +1,17 @@
+To configure a VLAN, you first need to create a NetworkAttachmentDefinition that specifies the network details. Here is an example:
+
+```yaml
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: ovs-net-vlan100
+spec:
+  config: '{
+      "cniVersion": "0.3.1",
+      "type": "ovs",
+      "bridge": "br0",
+      "vlan": 100
+    }'
+```
+
+Save this YAML as ovs-vlan100.yaml and apply it to your cluster with kubectl apply -f ovs-vlan100.yaml.
