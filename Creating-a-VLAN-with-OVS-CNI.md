@@ -11,7 +11,16 @@ spec:
       "cniVersion": "0.3.1",
       "type": "ovs",
       "bridge": "ovs-bridge",
-      "vlan": 100
+      "vlan": 100,
+      "ipam": {
+            "type": "static",
+            "addresses": [
+                {
+                    "address": "192.168.10.42/24",
+                    "gateway": "192.168.10.42"
+                }]
+        }
+    }
     }'
 ```
 
