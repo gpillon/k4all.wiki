@@ -1,4 +1,4 @@
-To configure a VLAN, you first need to create a NetworkAttachmentDefinition that specifies the network details. Here is an example:
+To configure a VLAN, you first need to create a NetworkAttachmentDefinition that specifies the network details. Here is an example (you can paste directy in the Kubernetes dashboard):
 
 ```yaml
 apiVersion: "k8s.cni.cncf.io/v1"
