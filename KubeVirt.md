@@ -63,8 +63,8 @@ spec:
         - multus:
             networkName: ovs-net-conf
           name: ovs-net
-      nodeSelector:
-        kubernetes.io/hostname: kube-control-0h3ob.mkt.local
+      # nodeSelector: # Optional Select the host to pin the vm
+        # kubernetes.io/hostname: kube-control-0h3ob.mkt.local  # Optional Select the host to pin the vm
       volumes:
         - containerDisk:
             image: kubevirt/cirros-registry-disk-demo
