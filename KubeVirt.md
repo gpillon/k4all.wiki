@@ -1,6 +1,25 @@
+OFC, Kubevirt WORKS! :D 
+
+Just run:
+
+```bash
+# Point at latest release
+export RELEASE=$(curl https://storage.googleapis.com/kubevirt-prow/release/kubevirt/kubevirt/stable.txt)
+# Deploy the KubeVirt operator
+kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/kubevirt-operator.yaml
+# Create the KubeVirt CR (instance deployment request) which triggers the actual installation
+kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/kubevirt-cr.yaml
+# wait until all KubeVirt components are up
+$ kubectl -n kubevirt wait kv kubevirt --for condition=Available
+```
+
+Add this if your host doesn't support the KVM virtualization or just for testing purposes:
+```bash
+kubectl -n kubevirt patch kubevirt kubevirt --type=merge --patch '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
+```
 
 
-sample kubevirt VM:
+Sample kubevirt VM:
 
 ```yaml
 apiVersion: kubevirt.io/v1alpha3
@@ -46,4 +65,39 @@ spec:
         - containerDisk:
             image: kubevirt/cirros-registry-disk-demo
           name: rootdisk
+```
+
+Sample NAD:
+```yaml
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: ovs-net-conf
+  namespace: default
+spec:
+  config: |-
+    {
+     "cniVersion":"0.3.1",
+     "type":"ovs",
+     "bridge":"ovs-bridge",
+     "ipam":{
+        "type":"host-local",
+        "subnet":"192.168.221.0/24",
+        "rangeStart":"192.168.221.42",
+        "rangeEnd":"192.168.221.46",
+        "gateway":"192.168.221.1",
+        "routes":[
+           {
+              "dst":"0.0.0.0/0"
+           }
+        ]
+     },
+     "dns":{
+           "nameservers":[
+              "1.1.1.1",
+              "8.8.8.8"
+           ]
+        }
+     }
+
 ```
