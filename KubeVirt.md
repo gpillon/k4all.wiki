@@ -10,14 +10,18 @@ kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEAS
 # Create the KubeVirt CR (instance deployment request) which triggers the actual installation
 kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/kubevirt-cr.yaml
 # wait until all KubeVirt components are up
-$ kubectl -n kubevirt wait kv kubevirt --for condition=Available
+kubectl -n kubevirt wait kv kubevirt --for condition=Available
+
+curl -O https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/virtctl-${RELEASE}-linux-amd64
+mv virtctl-${RELEASE}-linux-amd64 /usr/local/bin/virtctl
+chmod +x /usr/local/bin/virtctl
+
 ```
 
 Add this if your host doesn't support the KVM virtualization or just for testing purposes:
 ```bash
 kubectl -n kubevirt patch kubevirt kubevirt --type=merge --patch '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
 ```
-
 
 Sample kubevirt VM:
 
@@ -101,3 +105,11 @@ spec:
      }
 
 ```
+
+and then run 
+
+```bash
+virtctl start small-vm
+virtctl console small-vm
+```
+now enjoy your Cirros :) 
