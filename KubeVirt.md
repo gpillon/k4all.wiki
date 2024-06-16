@@ -67,7 +67,7 @@ spec:
           name: rootdisk
 ```
 
-Sample NAD:
+Sample Network Attachment Definition:
 ```yaml
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition
