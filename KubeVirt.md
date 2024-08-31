@@ -105,3 +105,15 @@ virtctl start small-vm
 virtctl console small-vm
 ```
 now enjoy your Cirros :) 
+
+# NOTES 
+install CDI 
+export TAG=$(curl -s -w %{redirect_url} https://github.com/kubevirt/containerized-data-importer/releases/latest)
+export VERSION=$(echo ${TAG##*/})
+kubectl create -f https://github.com/kubevirt/containerized-data-importer/releases/download/$VERSION/cdi-operator.yaml
+kubectl create -f https://github.com/kubevirt/containerized-data-importer/releases/download/$VERSION/cdi-cr.yaml
+
+
+then:
+- kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
+- when uploading Create a Service, exposing the CDI with a node port; then use --uploadproxy-url https://10.0.0.250:31001/
