@@ -12,7 +12,7 @@ kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEAS
 # wait until all KubeVirt components are up
 kubectl -n kubevirt wait kv kubevirt --for condition=Available
 
-curl -O https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/virtctl-${RELEASE}-linux-amd64
+curl -O -L https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/virtctl-${RELEASE}-linux-amd64
 mv virtctl-${RELEASE}-linux-amd64 /usr/local/bin/virtctl
 chmod +x /usr/local/bin/virtctl
 
