@@ -116,5 +116,8 @@ kubectl create -f https://github.com/kubevirt/containerized-data-importer/releas
 ```
 
 then:
-- kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
+```bash
+kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
+```
+
 - when uploading Create a Service, exposing the CDI with a node port; then use --uploadproxy-url https://10.0.0.250:31001/
