@@ -1,6 +1,4 @@
-Welcome to the k4all wiki!
-
-# Welcome to Our Home Kubernetes Wiki
+# The k4all Small Wiki
 
 This repository is dedicated to documenting and guiding the setup and configuration of a home Kubernetes cluster. Here, you'll find detailed guides and specific configurations for utilizing Kubernetes in a smaller scale environment, ideal for development, testing, or learning purposes.
 
