@@ -122,7 +122,12 @@ kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {
 ```
 
 ```bash
-kubectl patch cdi cdi --patch '{"spec": {"config": {"featureGates": ["HonorWaitForFirstConsumer"]}}}' --type merge
+kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
+```
+
+```bash
+curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
+virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
 ```
 
 - when uploading Create a Service, exposing the CDI with a node port; then use --uploadproxy-url https://10.0.0.250:31001/
