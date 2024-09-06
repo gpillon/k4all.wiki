@@ -86,16 +86,17 @@ spec:
      "bridge":"ovs-bridge",
      "ipam":{
         "type":"host-local",
-        "subnet":"192.168.221.0/24",
-        "rangeStart":"192.168.221.42",
-        "rangeEnd":"192.168.221.46",
-        "gateway":"192.168.221.1",
+        "subnet":"192.168.220.0/24",
+        "rangeStart":"192.168.220.211",
+        "rangeEnd":"192.168.220.213",
+        "gateway":"192.168.220.1",
         "routes":[
            {
               "dst":"0.0.0.0/0"
            }
         ]
      }
+    }
 ```
 
 and then run 
