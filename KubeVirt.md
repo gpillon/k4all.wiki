@@ -1,16 +1,16 @@
 OFC, [kubevirt](https://kubevirt.io/user-guide/) WORKS! :D 
 
-From Version 1.4.0 Kibevirt as a selectable feature in k4all; set
+From Version 1.4.0 Kubevirt is a selectable feature in k4all; just set
 
 ```json
- ...
+...
  "features": {
     "virt": {
       "enabled": "true",
       "emulation": "auto"
     }
   },
-  ...
+...
 ```
 
 
