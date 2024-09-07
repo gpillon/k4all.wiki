@@ -16,8 +16,6 @@ curl -O -L https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/vir
 mv virtctl-${RELEASE}-linux-amd64 /usr/local/bin/virtctl
 chmod +x /usr/local/bin/virtctl
 
-```
-
 Add this if your host doesn't support the KVM virtualization or just for testing purposes:
 ```bash
 kubectl -n kubevirt patch kubevirt kubevirt --type=merge --patch '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
@@ -130,4 +128,88 @@ curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
 virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
 ```
 
-- when uploading Create a Service, exposing the CDI with a node port; then use --uploadproxy-url https://10.0.0.250:31001/
+## OPNSense
+```bash
+curl -O https://mirror.ams1.nl.leaseweb.net/opnsense/releases/24.7/OPNsense-24.7-vga-amd64.img.bz2
+virtctl image-upload pvc opnsense-24-7 --image-path=/var/home/core/OPNsense-24.7-vga-amd64.img --size=2.5Gi --insecure
+FQDN=$(hostname -f)
+cat <<EOF | kubectl apply -f -
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: ovs-net-vlan7
+  namespace: default
+spec:
+  config: >-
+    { "cniVersion": "0.3.1", "type": "ovs", "bridge": "ovs-bridge", "vlan": 7,
+    "ipam": { "type": "host-local", "subnet": "192.168.7.0/24" } }
+---
+apiVersion: kubevirt.io/v1alpha3
+kind: VirtualMachine
+metadata:
+  labels:
+    fw.kubevirt-manager.io/vm-name: opnsesnee
+    kubevirt-manager.io/managed: 'true'
+    kubevirt.io/domain: opnsesnee
+  name: opnsesnee
+  namespace: default
+spec:
+  running: true
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        fw.kubevirt-manager.io/vm-name: opnsesnee
+        kubevirt-manager.io/managed: 'true'
+        kubevirt.io/domain: opnsesnee
+    spec:
+      architecture: amd64
+      domain:
+        cpu:
+          cores: 2
+          sockets: 1
+          threads: 1
+        devices:
+          disks:
+            - disk: {}
+              name: disk1
+            - disk:
+                bus: virtio
+              name: disk3
+          interfaces:
+            - bridge: {}
+              name: ovs-net7
+            - masquerade: {}
+              name: default
+          networkInterfaceMultiqueue: true
+        firmware:
+          bootloader:
+            bios: {}
+        machine:
+          type: q35
+        resources:
+          requests:
+            memory: 2Gi
+      networks:
+        - name: default
+          pod: {}
+        - multus:
+            networkName: ovs-net-vlan7
+          name: ovs-net7
+      nodeSelector:
+        kubernetes.io/hostname: $FQDN
+      volumes:
+        - dataVolume:
+            name: opnsense-24-7-dv
+          name: disk1
+        - cloudInitNoCloud:
+            networkData: |
+              version: 1
+              config: {}
+            userData: |
+              #cloud-config
+              manage_etc_hosts: true
+              hostname: opnsesnee
+              ssh_pwauth: true
+          name: disk3
+```
