@@ -212,4 +212,5 @@ spec:
               hostname: opnsesnee
               ssh_pwauth: true
           name: disk3
+EOF
 ```
