@@ -1,26 +1,20 @@
 OFC, [kubevirt](https://kubevirt.io/user-guide/) WORKS! :D 
 
-Just run:
+From Version 1.4.0 Kibevirt as a selectable feature in k4all; set
 
-```bash
-# Point at latest release
-export RELEASE=$(curl https://storage.googleapis.com/kubevirt-prow/release/kubevirt/kubevirt/stable.txt)
-# Deploy the KubeVirt operator
-kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/kubevirt-operator.yaml
-# Create the KubeVirt CR (instance deployment request) which triggers the actual installation
-kubectl apply -f https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/kubevirt-cr.yaml
-# wait until all KubeVirt components are up
-kubectl -n kubevirt wait kubevirt kubevirt --for condition=Available
+```json
+ ...
+ "features": {
+    "virt": {
+      "enabled": "true",
+      "emulation": "true"
+    }
+  },
+  ...
+```yaml
 
-curl -O -L https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/virtctl-${RELEASE}-linux-amd64
-mv virtctl-${RELEASE}-linux-amd64 /usr/local/bin/virtctl
-chmod +x /usr/local/bin/virtctl
-```
 
-Add this if your host doesn't support the KVM virtualization or just for testing purposes:
-```bash
-kubectl -n kubevirt patch kubevirt kubevirt --type=merge --patch '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
-```
+in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`
 
 Sample kubevirt VM:
 
