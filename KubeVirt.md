@@ -11,7 +11,7 @@ From Version 1.4.0 Kibevirt as a selectable feature in k4all; set
     }
   },
   ...
-```yaml
+```
 
 
 in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`
