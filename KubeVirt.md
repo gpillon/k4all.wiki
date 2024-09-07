@@ -15,6 +15,7 @@ kubectl -n kubevirt wait kubevirt kubevirt --for condition=Available
 curl -O -L https://github.com/kubevirt/kubevirt/releases/download/${RELEASE}/virtctl-${RELEASE}-linux-amd64
 mv virtctl-${RELEASE}-linux-amd64 /usr/local/bin/virtctl
 chmod +x /usr/local/bin/virtctl
+```
 
 Add this if your host doesn't support the KVM virtualization or just for testing purposes:
 ```bash
