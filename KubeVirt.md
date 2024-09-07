@@ -144,7 +144,7 @@ spec:
     { "cniVersion": "0.3.1", "type": "ovs", "bridge": "ovs-bridge", "vlan": 7,
     "ipam": { "type": "host-local", "subnet": "192.168.7.0/24" } }
 ---
-apiVersion: kubevirt.io/v1alpha3
+apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
   labels:
