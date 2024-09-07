@@ -7,7 +7,7 @@ From Version 1.4.0 Kibevirt as a selectable feature in k4all; set
  "features": {
     "virt": {
       "enabled": "true",
-      "emulation": "true"
+      "emulation": "auto"
     }
   },
   ...
