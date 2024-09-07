@@ -133,7 +133,7 @@ virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-
 ```bash
 curl -O https://mirror.ams1.nl.leaseweb.net/opnsense/releases/24.7/OPNsense-24.7-vga-amd64.img.bz2
 bzip2 -d OPNsense-24.7-vga-amd64.img.bz2
-virtctl image-upload pvc opnsense-24-7 --image-path=/var/home/core/OPNsense-24.7-vga-amd64.img --size=12Gi --insecure
+virtctl image-upload pvc opnsense-24-7 --image-path=OPNsense-24.7-vga-amd64.img --size=12Gi --insecure
 FQDN=$(hostname -f)
 cat <<EOF | kubectl apply -f -
 apiVersion: k8s.cni.cncf.io/v1
