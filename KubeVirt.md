@@ -13,10 +13,17 @@ From Version 1.4.0 Kubevirt is a selectable feature in k4all; just set
 ...
 ```
 
+And then go to "https://kubevirt-mananger.<YOUR-IP>.nip.io" to open the dashboard
+
+## Upload n image
+```bash
+curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
+virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
+```
 
 in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`
 
-Sample kubevirt VM:
+## Cirros Sample VM:
 
 ```yaml
 apiVersion: kubevirt.io/v1alpha3
@@ -100,30 +107,7 @@ virtctl console small-vm
 ```
 now enjoy your Cirros :) 
 
-# NOTES 
-install CDI 
-```bash
-export TAG=$(curl -s -w %{redirect_url} https://github.com/kubevirt/containerized-data-importer/releases/latest)
-export VERSION=$(echo ${TAG##*/})
-kubectl create -f https://github.com/kubevirt/containerized-data-importer/releases/download/$VERSION/cdi-operator.yaml
-kubectl create -f https://github.com/kubevirt/containerized-data-importer/releases/download/$VERSION/cdi-cr.yaml
-```
-
-then:
-```bash
-kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
-```
-
-```bash
-kubectl patch cdi cdi --patch '{"spec": {"config": {"podResourceRequirements": {"limits": {"memory": "5G"}}}}}' --type merge
-```
-
-```bash
-curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
-virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
-```
-
-## OPNSense
+# OPNSense Example
 ```bash
 curl -O https://mirror.ams1.nl.leaseweb.net/opnsense/releases/24.7/OPNsense-24.7-vga-amd64.img.bz2
 bzip2 -d OPNsense-24.7-vga-amd64.img.bz2
