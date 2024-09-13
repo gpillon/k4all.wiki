@@ -52,17 +52,16 @@ spec:
                 bus: virtio
               name: rootdisk
           interfaces:
-            - bridge: {}
-              name: ovs-net
+            - masquerade: {}
+              name: default
         machine:
           type: q35
         resources:
           requests:
             memory: 512M
       networks:
-        - multus:
-            networkName: ovs-net-conf
-          name: ovs-net
+        - name: default
+          pod: {}
       # nodeSelector: # Optional Select the host to pin the vm
         # kubernetes.io/hostname: kube-control-0h3ob.mkt.local  # Optional Select the host to pin the vm
       volumes:
@@ -153,9 +152,6 @@ spec:
           disks:
             - disk: {}
               name: disk1
-            - disk:
-                bus: virtio
-              name: disk3
           interfaces:
             - bridge: {}
               name: ovs-net7
@@ -182,15 +178,5 @@ spec:
         - dataVolume:
             name: opnsense-24-7-dv
           name: disk1
-        - cloudInitNoCloud:
-            networkData: |
-              version: 1
-              config: {}
-            userData: |
-              #cloud-config
-              manage_etc_hosts: true
-              hostname: opnsesnee
-              ssh_pwauth: true
-          name: disk3
 EOF
 ```
