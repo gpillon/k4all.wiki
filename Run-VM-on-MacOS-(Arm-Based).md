@@ -35,7 +35,7 @@ qemu-system-aarch64 \
     -m 4G \
     -smp 4 \
     -device virtio-scsi-pci,id=scsi \
-    -drive file=k4all-bootstrap-release-aarch64.qcow2,format=qcow2,if=none,id=disk0 \
+    -drive file=k4all-bootstrap-aarch64.qcow2,format=qcow2,if=none,id=disk0 \
     -device scsi-hd,drive=disk0 \
     -boot d \
     -M virt,accel=hvf \
