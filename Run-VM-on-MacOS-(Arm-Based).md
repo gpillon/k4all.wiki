@@ -22,7 +22,8 @@ To run K4all on your Mac, you need to follow the steps outlined below. This guid
 
 4. **Download the K4all Bootstrap Image**: Download the K4all bootstrap image into the `k4all` directory:
    ```bash
-   curl -L -O https://github.com/gpillon/k4all/releases/download/untagged-e2436bad5e85472806ae/k4all-bootstrap-release-aarch64.qcow2
+   VERSION=v1.5.3
+   curl -L -O https://github.com/gpillon/k4all/releases/download/$VERSION/k4all-bootstrap-$VERSION-aarch64.qcow2
    ```
 
 #### Running K4all with QEMU
