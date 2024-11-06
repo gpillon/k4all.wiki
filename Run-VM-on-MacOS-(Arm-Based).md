@@ -24,7 +24,7 @@ To run K4all on your Mac, you need to follow the steps outlined below. This guid
    ```bash
    VERSION=v1.5.3
    # use set VERSION v1.5.3 on fish shell
-   curl -L -O https://github.com/gpillon/k4all/releases/download/$VERSION/k4all-bootstrap-$VERSION-aarch64.qcow2
+   curl -L -o k4all-bootstrap-aarch64.qcow2 https://github.com/gpillon/k4all/releases/download/$VERSION/k4all-bootstrap-$VERSION-aarch64.qcow2
    ```
 
 #### Running K4all with QEMU
