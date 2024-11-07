@@ -7,7 +7,7 @@ This repository is dedicated to documenting and guiding the setup and configurat
 - **[Creating a VLAN with OVS CNI](Creating-a-VLAN-with-OVS-CNI)**: Guides on how to implement advanced virtual networking with Multus and OVS CNI.
 - **[KubeVirt](KubeVirt)**: Manage Your VMS :)
 - **[Kubernetes updates](Kubernetes-updates)**: How to update kubernetes minor version (not patch!)
-- **[Run VM on MacOS (Arm-Based)](Run-VM-on-MacOS-(Arm-Based))**: Test K4all on your MAC! 
+- **[Run as VM on MacOS (Arm-Based)](Run-VM-on-MacOS-(Arm-Based))**: Test K4all on your MAC! 
 
 
 I hope these resources help you maximize your home Kubernetes cluster!
