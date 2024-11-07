@@ -48,7 +48,7 @@ Release->>Release: Upload artifacts
 ## Build Outputs
 
 Both build methods produce:
-1. Bootstrap node ISO/image (single-node cluster)
+1. Bootstrap node ISO/image (single-node / single-master cluster)
 2. Control plane node ISO/image (for HA clusters)
 3. Worker node ISO/image (for adding worker nodes)
 
@@ -80,4 +80,32 @@ Both build methods include verification steps:
 - Proper tagging and labeling
 - Release artifact organization
 
-The resulting images are (should be 😀 ) ready for deployment in various environments, from single-node development clusters to multi-node production setups.
+The resulting images are (should be 😀) ready for deployment in various environments, from single-node development clusters to multi-node production setups.
+
+## Source Container Build Workflow
+
+This GitHub workflow (`build-container.yaml`) creates a minimal container that packages the source files for k4all updates. It's currently in testing phase.
+
+### Purpose
+The container serves as a lightweight package to distribute source files for updates, making it easier to version and distribute k4all components.
+
+### Workflow Triggers
+The workflow runs when:
+- Code is pushed to the `release` branch
+- A version tag is created (e.g., `v1.0.0`, `v1.0.0-alpha`)
+- Manually triggered through GitHub UI
+
+### Container Structure
+The container is extremely lightweight:
+- Uses `scratch` as base image (completely empty)
+- Only contains the source files copied to `/src`
+- No operating system, no runtime, just files
+
+### Version Handling
+The workflow implements smart versioning:
+- Alpha/Beta releases: Uses the actual version (e.g., `v1.0.0-alpha`)
+- Other releases: Tagged as `latest`
+
+## Container Registry
+- Images are pushed to GitHub Container Registry (ghcr.io)
+- Format: `ghcr.io/<owner>/k4all:<version>`
