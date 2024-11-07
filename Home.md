@@ -10,4 +10,8 @@ This repository is dedicated to documenting and guiding the setup and configurat
 - **[Run VM on MacOS (Arm-Based)](Run-VM-on-MacOS-(Arm-Based))**: Test K4all on your MAC! 
 
 
-We hope these resources help you maximize your home Kubernetes cluster!
+I hope these resources help you maximize your home Kubernetes cluster!
+
+You can find some informations about installation here: 
+- [Build Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Build-Process) 
+- [Installation Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Installation-Process)
