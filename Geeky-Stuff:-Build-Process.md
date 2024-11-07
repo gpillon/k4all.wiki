@@ -25,18 +25,15 @@ This is the ignition configuration for the actual installed system, generated fr
 sequenceDiagram
 participant Builder
 participant Butane
-participant ISO
-participant Target
 Builder->>Butane: Generate install.ign
 Note over Butane: Processes install.bu
 Builder->>Butane: Generate k8s.ign
 Note over Butane: Combines k8s-base.bu<br/>with role-specific .bu
-Builder->>ISO: Embed install.ign
-Note over ISO: Creates installation media
-ISO->>Target: Install CoreOS
+Builder->>Output: Embed ignitions & files
+Output->>"ISO / Virt IMGs": Creates installation images
 ```
 ## Installation Flow
-1. System boots from ISO with `install.ign`
+1. System boots with `install.ign`
 2. Installation scripts prepare the system
 3. CoreOS installer runs with `k8s.ign`
 4. System reboots into final configuration
@@ -94,10 +91,15 @@ Release->>Release: Upload artifacts
 
 ## Build Outputs
 
-Both build methods produce:
+Workflow build method produce:
 1. Bootstrap node ISO/image (single-node / single-master cluster)
 2. Control plane node ISO/image (for HA clusters)
 3. Worker node ISO/image (for adding worker nodes)
+
+`build.sh` build method produce:
+1. Bootstrap node ISO (single-node / single-master cluster)
+2. Control plane node ISO (for HA clusters)
+3. Worker node ISO (for adding worker nodes)
 
 Each role gets three formats:
 - ISO file (for bare metal installation)
@@ -121,7 +123,7 @@ The build process includes version management:
 
 ## Post-Build Verification
 
-Both build methods include verification steps:
+Workflow build method include verification steps:
 - Image format conversions
 - Proper tagging and labeling
 - Release artifact organization
