@@ -9,11 +9,11 @@ To run K4all on your Linux system, you need to follow the steps outlined below. 
 1. **Install QEMU**: Ensure that QEMU is installed on your Linux system. You can install QEMU using your package manager:
 
    ```bash
+   # On Fedora / RHEL Based
+   sudo dnf install qemu
    # On Debian/Ubuntu
    sudo apt install qemu
 
-   # On Fedora
-   sudo dnf install qemu
    ```
 
 2. **Set Up the K4all Directory**: Open a terminal and create a folder named `k4all` to serve as your working directory:
