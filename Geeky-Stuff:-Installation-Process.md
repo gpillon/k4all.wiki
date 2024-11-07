@@ -41,3 +41,11 @@ H --> M[fck8s-ingress-setup]
 M --> N[fck8s-update-routes]
 E --> O[fck8s-setup-features]
 ```
+
+### Control Plane Node
+```mermaid
+graph TD
+A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
+B --> C[fck8s-k8s-setup-ph3]
+C --> D[fck8s-k8s-setup-init]
+D --> E[join_cluster.sh (Must be runt manually, after getting the join command from a control node with command `generate_join.sh`)]
