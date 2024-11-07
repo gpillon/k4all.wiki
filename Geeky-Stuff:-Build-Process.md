@@ -1,6 +1,53 @@
-# K4all Build Process
+# K4all Build Process: Two-Stage Ignition
 
-The k4all ISO can be built in two ways: locally using the build script or through GitHub workflows. Both methods produce the same result - a customized Fedora CoreOS ISO with pre-configured Kubernetes components.
+The k4all build process involves two distinct ignition configurations that serve different purposes:
+
+## 1. Installation Image Ignition (`install.bu -> install.ign`)
+This ignition configuration is embedded into the live ISO and controls the installation process.
+
+Key components:
+- Configures the live installation environment
+- Contains installation scripts and utilities
+- Sets up the automated installation process
+- Handles disk partitioning and configuration
+
+## 2. Target System Ignition (`k8s-<role>.ign -> k8s-<role>.ign`)
+This is the ignition configuration for the actual installed system, generated from multiple butane files:
+
+1. Base configuration (`k8s-base.bu`):
+2. Role-specific configurations:
+- Bootstrap node (`k8s-bootstrap.bu`)
+- Control plane node (`k8s-control.bu`)
+- Worker node (`k8s-worker.bu`)
+
+## Build Process Flow
+```mermaid
+sequenceDiagram
+participant Builder
+participant Butane
+participant ISO
+participant Target
+Builder->>Butane: Generate install.ign
+Note over Butane: Processes install.bu
+Builder->>Butane: Generate k8s.ign
+Note over Butane: Combines k8s-base.bu<br/>with role-specific .bu
+Builder->>ISO: Embed install.ign
+Note over ISO: Creates installation media
+ISO->>Target: Install CoreOS
+```
+## Installation Flow
+1. System boots from ISO with `install.ign`
+2. Installation scripts prepare the system
+3. CoreOS installer runs with `k8s.ign`
+4. System reboots into final configuration
+
+## Key Files Involved
+- `install.bu`: Installation environment configuration
+- `k8s-base.bu`: Base system configuration
+- Role-specific .bu files:
+  - `k8s-bootstrap.bu`
+  - `k8s-control.bu`
+  - `k8s-worker.bu`
 
 ## Build Methods
 
