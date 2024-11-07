@@ -1,6 +1,6 @@
 ### Running K4all Locally on Linux (x86_64)
 
-NOTE: NOT YET TESTED! probably the qemu-system-x86_64 command should be fixed... PR ARE WELCOME! 
+**NOTE: NOT YET TESTED! probably the qemu-system-x86_64 command should be fixed... PR ARE WELCOME!**
 
 To run K4all on your Linux system, you need to follow the steps outlined below. This guide will help you set up the environment and run the K4all virtual machine using QEMU for the x86_64 architecture.
 
