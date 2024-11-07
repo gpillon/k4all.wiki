@@ -23,7 +23,7 @@ To run K4all on your Mac, you need to follow the steps outlined below. This guid
 4. **Download the K4all Bootstrap Image**: Download the K4all bootstrap image into the `k4all` directory:
    ```bash
    VERSION=v1.5.3
-   # use set VERSION v1.5.3 on fish shell
+   # on fish shell use 'set VERSION v1.5.3'
    curl -L -o k4all-bootstrap-aarch64.qcow2 https://github.com/gpillon/k4all/releases/download/$VERSION/k4all-bootstrap-$VERSION-aarch64.qcow2
    ```
 
