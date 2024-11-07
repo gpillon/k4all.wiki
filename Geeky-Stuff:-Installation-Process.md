@@ -58,22 +58,7 @@ P & D --> R[fck8s-update-routes.timer]
 ```
 
 NOTE: `fck8s-taint-master-schedulable`: Name is deceptive, it means 'user workload schedulable'
-### Control Plane Node
-```mermaid
-flowchart TD
-A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
-B --> C[fck8s-k8s-setup-ph3]
-C --> D[fck8s-k8s-setup-init]
-D --> E["join_cluster.sh (Must be runt manually, after getting the join command from a control node with command `generate_join.sh`)"]
-```
-### Worker node
-```mermaid
-flowchart TD
-A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
-B --> C[fck8s-k8s-setup-ph3]
-C --> D[fck8s-k8s-setup-init]
-D --> E[join_cluster.sh]
-```
+
 ## Key Installation Scripts
 
 ### Network Configuration
@@ -86,7 +71,7 @@ D --> E[join_cluster.sh]
 ### Kubernetes Setup
 - `setup-k8s-init.sh`: Setups Kubernetes (Bootstrap Only)
 ### Feature Installation
-- `setup-features.sh` (Bootstrap Only)
+`setup-features.sh` (Bootstrap Only)
 Handles optional features like:
 - Virtualization support
 - ArgoCD installation
