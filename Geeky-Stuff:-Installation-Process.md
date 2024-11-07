@@ -19,6 +19,17 @@ Key operations:
 - Configures firewall rules for chosen CNI
 - Enables required services
 
+```mermaid
+flowchart TD
+A[network-online.target] --> B[fck8s-set-static-ip]
+C[fck8s-lvm-setup]
+B --> D[fck8s-set-hostname]
+D --> E[fck8s-k8s-setup-ph1]
+E --> F[fck8s-k8s-setup-ph2]
+F --> G[fck8s-k8s-setup-ph3]
+G & H[crio] --> I[fck8s-k8s-setup-init]
+```
+
 ### Phase 3: Pre-Kubernetes Setup
 Varies by node type, base script in `setup-k8s-ph3.sh`:
 ## Node-Specific Installation Flow
@@ -26,22 +37,27 @@ Varies by node type, base script in `setup-k8s-ph3.sh`:
 ### Bootstrap Node
 ```mermaid
 flowchart TD
-A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
-B --> C[fck8s-k8s-setup-ph3]
-C --> D[fck8s-k8s-setup-init]
-D --> E[fck8s-node-ready-and-schedulable]
-E --> F[fck8s-helm-setup]
-E --> G[fck8s-taint-master-schedulable]
-F --> H[fck8s-dashboard-setup]
-F --> I[fck8s-certmanager-setup]
-I --> J[fck8s-topolvm-setup]
-E --> K[fck8s-cni-setup]
-E --> L[fck8s-metric-server-setup]
-H --> M[fck8s-ingress-setup]
-M --> N[fck8s-update-routes]
-E --> O[fck8s-setup-features]
+A[network-online.target] --> B[fck8s-helm-setup]
+C --> E["fck8s-taint-master-schedulable"]
+C[fck8s-k8s-setup-init] --> D["fck8s-node-ready-and-schedulable"]
+H --> P[fck8s-ingress-setup]
+B & D & I & J[fck8s-lvm-setup] --> K[fck8s-topolvm-setup]
+D --> F[fck8s-metric-server-setup]
+B & D --> H[fck8s-dashboard-setup]
+
+B & D --> I[fck8s-certmanager-setup]
+B & D --> R[fck8s-cni-setup]
+
+D --> L[fck8s-wait-default-service-account]
+D --> M[fck8s-setup-ovs-cni]
+D --> N[fck8s-setup-metallb]
+D --> N[fck8s-setup-features]
+L --> O[fck8s-custom-manifests-setup]
+P --> Q[fck8s-update-routes]
+P & D --> R[fck8s-update-routes.timer]
 ```
 
+NOTE: `fck8s-taint-master-schedulable`: Name is deceptive, it means 'user workload schedulable'
 ### Control Plane Node
 ```mermaid
 flowchart TD
@@ -49,3 +65,53 @@ A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
 B --> C[fck8s-k8s-setup-ph3]
 C --> D[fck8s-k8s-setup-init]
 D --> E["join_cluster.sh (Must be runt manually, after getting the join command from a control node with command `generate_join.sh`)"]
+```
+### Worker node
+```mermaid
+flowchart TD
+A[fck8s-k8s-setup-ph1] --> B[fck8s-k8s-setup-ph2]
+B --> C[fck8s-k8s-setup-ph3]
+C --> D[fck8s-k8s-setup-init]
+D --> E[join_cluster.sh]
+```
+## Key Installation Scripts
+
+### Network Configuration
+- `setup-k8s-ph2.sh`: Configures Host OpenvSwitch & firewall (if configured, still WIP)
+- `set-static-ip.sh`: Configures static IP based on configuration
+- `set-hostname.sh`: Sets node hostname
+- `setup-ovs-cni.sh`: Configures OpenvSwitch CNI (Bootstrap Only)
+- `setup-cni-calico.sh` Configures Calico CNI (Bootstrap Only)
+- `setup-cni-cilium.sh`: Configures Cilium CNI (Bootstrap Only)
+### Kubernetes Setup
+- `setup-k8s-init.sh`: Setups Kubernetes (Bootstrap Only)
+### Feature Installation
+- `setup-features.sh` (Bootstrap Only)
+Handles optional features like:
+- Virtualization support
+- ArgoCD installation
+- Additional custom manifests
+
+### High Availability Setup (still WIP)
+For HA clusters, additional configuration is handled by:
+- `setup-k8s-ph3.sh` (Control plane):
+## Post-Installation Services
+
+### Dashboard and Monitoring
+- Metric server installation
+- Kubernetes dashboard setup
+- Ingress controller configuration
+
+### Storage Setup
+- Volume setup
+- TopoLVM configuration
+
+### Network Services
+- MetalLB for load balancing
+- Ingress controller setup
+
+## Update and Maintenance
+The installation creates maintenance scripts:
+- `generate_join.sh`: Generates cluster join commands
+- `update-routes.sh`: Updates ingress routes
+- Installation script are in `/usr/local/bin/`
