@@ -122,7 +122,6 @@ The build process includes version management:
 ## Post-Build Verification
 
 Both build methods include verification steps:
-- File integrity checks
 - Image format conversions
 - Proper tagging and labeling
 - Release artifact organization
