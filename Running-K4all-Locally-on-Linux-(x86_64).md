@@ -34,7 +34,7 @@ To run K4all on your Linux system, you need to follow the steps outlined below. 
 
    ```bash
    VERSION=v1.5.3
-   # use set VERSION v1.5.3 on fish shell
+   # on fish shell use 'set VERSION v1.5.3'
    curl -L -o k4all-bootstrap-$VERSION.qcow2 https://github.com/gpillon/k4all/releases/download/$VERSION/k4all-bootstrap-$VERSION-x86_64.qcow2
    ```
 
