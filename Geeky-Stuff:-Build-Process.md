@@ -9,7 +9,7 @@ Key components:
 - Configures the live installation environment
 - Contains installation scripts and utilities
 - Sets up the automated installation process
-- Handles disk partitioning and configuration
+- Handles configuration (disk partitioning, network configurations, etc...)
 
 ## 2. Target System Ignition (`k8s-<role>.ign -> k8s-<role>.ign`)
 This is the ignition configuration for the actual installed system, generated from multiple butane files:
