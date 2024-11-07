@@ -66,8 +66,9 @@ NOTE: `fck8s-taint-master-schedulable`: Name is deceptive, it means 'user worklo
 - `set-static-ip.sh`: Configures static IP based on configuration
 - `set-hostname.sh`: Sets node hostname
 - `setup-ovs-cni.sh`: Configures OpenvSwitch CNI (Bootstrap Only)
-- `setup-cni-calico.sh` Configures Calico CNI (Bootstrap Only)
-- `setup-cni-cilium.sh`: Configures Cilium CNI (Bootstrap Only)
+- `setup-cni-calico.sh` Configures Calico CNI (Bootstrap Only, Default CNI)
+- `setup-cni-cilium.sh`: Configures Cilium CNI (Bootstrap Only, Alternative CNI, Testing)
+
 ### Kubernetes Setup
 - `setup-k8s-init.sh`: Setups Kubernetes (Bootstrap Only)
 ### Feature Installation
