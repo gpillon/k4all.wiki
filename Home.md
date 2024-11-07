@@ -13,5 +13,5 @@ This repository is dedicated to documenting and guiding the setup and configurat
 I hope these resources help you maximize your home Kubernetes cluster!
 
 You can find some informations about installation here: 
-- [Build Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Build-Process) 
-- [Installation Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Installation-Process)
+- [Geeky Stuff: Build Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Build-Process) 
+- [Geeky Stuff: Installation Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Installation-Process)
