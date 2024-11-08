@@ -14,7 +14,7 @@ Other nodes are worker nodes and need only to update the node-specific component
 curl -s https://gist.githubusercontent.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12/raw/update-k8s-v1.sh | KUBERNETES_VERSION=1.31 NODE_TYPE=node bash
 ```
 
-## Auto-updating Patch Versions
+## Auto-updating Fedora CoreOS Patch Versions
 Patch versions are automatically updated using Zincati, ensuring a smooth process for minor version changes.
 
 ## Additional Options
