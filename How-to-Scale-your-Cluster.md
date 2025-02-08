@@ -40,7 +40,7 @@ During installation you can choose one of these HA modes:
      - **Bootstrap nodes**
      - **Worker nodes**
      - **Control plane nodes**
-   - All images can be found in the [[release section](https://chatgpt.com/c/67a765d6-2da4-800b-940e-da3ca1dd4e45#)](#) of the repository. Make sure to download and deploy the correct image for each node type.
+   - All images can be found in the [release section](../releases/) of the repository. Make sure to download and deploy the correct image for each node type.
 
 3. **Generating Join Commands**
    - Once the bootstrap node is running, use the `generate_join.sh` script to generate a join command for additional nodes.
