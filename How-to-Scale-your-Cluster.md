@@ -8,7 +8,7 @@ This documentation covers the concepts, configuration, and installation process 
 
 K4all uses a **bootstrap node** (a control plane node) to start the cluster. After bootstrapping, additional nodes (either worker or control plane nodes) can join the cluster using dedicated join scripts.
 
-### High Availability (HA) Modes
+### High Availability (HA) Modes for Control Plane
 
 During installation you can choose one of these HA modes:
 
