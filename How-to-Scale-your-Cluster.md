@@ -31,7 +31,7 @@ During installation you can choose one of these HA modes:
    - Within the first 10 seconds of the installation, you are prompted to edit the configuration file (`config.json`).  
      - Press `1` to open with **Nano** or `2` to open with **Vi**.
    - Adjust the settings according to your environment. In particular, set the HA mode in the `"node.ha.type"` field:
-     - Set to `"kubevip"` if you want to use kubevip (only on the first bootstrap node).
+     - Set to `"kubevip"` if you want to use kubevip (only on control plane nodes).
      - Set to `"keepalived"` (not recommended) or `"none"` if you plan to use an external load balancer.
    
 2. **Downloading Node Images**
