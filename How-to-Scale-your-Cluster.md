@@ -14,7 +14,6 @@ During installation you can choose one of these HA modes:
 
 - **[kubevip](https://github.com/kube-vip/kube-vip)**  
   Sets up a virtual IP for the API server using [kubevip](https://github.com/kube-vip/kube-vip).  
-  **Important:** This setup is performed only on the first bootstrap node.
 
 - **[keepalived](https://www.keepalived.org/)**  
   Uses [keepalived](https://www.keepalived.org/) to manage virtual IPs.  
