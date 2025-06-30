@@ -4,6 +4,7 @@ This repository is dedicated to documenting and guiding the setup and configurat
 
 ## FAQ
 - **[Setting Static IPs on Control Plane](Control-Plane-Static-IPs)**
+- **[Node not starting, Failed Units: 1, ovsdb-server.service](Failed-Startup-ovsdb-server-service)
 
 ## What You Will Find in This Wiki
 - **[MetalLB Configuration](MetalLB-Configuration)**: Instructions for configuring MetalLB to manage Load Balancers in your cluster.
