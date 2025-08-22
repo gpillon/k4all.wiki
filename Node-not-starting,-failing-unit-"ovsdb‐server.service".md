@@ -18,7 +18,7 @@ The `ovsdb-server` process runs as the `openvswitch` user. If the ownership of t
 
 Affected files include:
 
-* `.conf.db`
+* `conf.db`
 * `.conf.db.~lock~`
 * `.conf.db.tmp.~lock~`
 
@@ -27,7 +27,7 @@ Affected files include:
 Fix the file ownership by assigning them to the correct user and group (`openvswitch`):
 
 ```bash
-chown openvswitch: /etc/openvswitch/.conf.db
+chown openvswitch: /etc/openvswitch/conf.db
 chown openvswitch: /etc/openvswitch/.conf.db.~lock~
 chown openvswitch: /etc/openvswitch/.conf.db.tmp.~lock~
 ```
