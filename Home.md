@@ -13,7 +13,7 @@ This repository is dedicated to documenting and guiding the setup and configurat
 - **[Kubernetes updates](Kubernetes-updates)**: How to update kubernetes minor version (not patch!)
 - **[Running K4all Locally on MacOS (Arm-Based)](Run-VM-on-MacOS-(Arm-Based))**: Test K4all on your MAC! 
 - **[Running K4all Locally on Linux x86_64](Running-K4all-Locally-on-Linux-(x86_64))**: Test K4all on your Linux! 
-- **[Proxy Setup](Proxy-Configuration)**: Setup proxy
+- **[Proxy Setup](Proxy-Configuration)**: Configure node-wide proxy
 
 
 I hope these resources help you maximize your home Kubernetes cluster!
