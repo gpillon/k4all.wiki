@@ -1,11 +1,9 @@
-# Proxy
-
-## Overview
+# Overview
 - **What it does**: Applies system-wide proxy for services managed by `systemd` (e.g., `kubelet`, `crio`, `NetworkManager`) via `DefaultEnvironment` in `systemd` manager config.
 - **Where it’s configured**: JSON config at `/etc/k4all-config.json` (key: `.proxy`).
 - **How it’s applied**: `scripts/setup-proxy.sh` writes to `/etc/systemd/system.conf.d/proxy.conf`, ensures `[Manager]`, upserts `DefaultEnvironment=...`, reloads `systemd`, restarts key services.
 
-## Configuration schema
+# Configuration schema
 Place in your configuration file (e.g. `/etc/k4all-config.json` or the file you pass to the validator):
 ```json
 {
@@ -19,14 +17,17 @@ Place in your configuration file (e.g. `/etc/k4all-config.json` or the file you 
 - **http_proxy/https_proxy**: URL (optionally with auth), e.g. `http://user:pass@proxy:3128`
 - **no_proxy**: Comma-separated list (no spaces), supports domains like `.example.com` and CIDRs.
 
-## Validation
+# Validation
+
 Use the built-in validator before applying:
 ```bash
-bash /root/fcos-k8s/install-scripts/validate_config.sh /path/to/config.json
+bash /root/fcos-k8s/install-scripts/validate_config.sh /etc/k4all-config.json
 ```
 - Ensures `.proxy` exists and that `.proxy.http_proxy`, `.proxy.https_proxy`, `.proxy.no_proxy` are present and strings.
 
-## How the setup applies proxy
+> Note: installer does it for you..
+
+# How the setup applies proxy
 Script: `scripts/setup-proxy.sh`
 - Reads values from `K4ALL_CONFIG_FILE` (set in `scripts/k4all-utils` to `/etc/k4all-config.json`).
 - Ensures file ` /etc/systemd/system.conf.d/proxy.conf` exists with `[Manager]`.
@@ -45,9 +46,9 @@ Script: `scripts/setup-proxy.sh`
   - `systemctl restart NetworkManager`
 - Idempotent; a sentinel file ` /opt/k4all/setup-proxy.done` prevents re-running automatically.
 
-## Examples
+# Examples
 
-### Full proxy
+## Full proxy
 ```json
 "proxy": {
   "http_proxy": "http://proxy.corp.local:3128",
@@ -56,7 +57,7 @@ Script: `scripts/setup-proxy.sh`
 }
 ```
 
-### Proxy with credentials
+## Proxy with credentials
 ```json
 "proxy": {
   "http_proxy": "http://user:password@proxy.corp.local:3128",
@@ -65,7 +66,7 @@ Script: `scripts/setup-proxy.sh`
 }
 ```
 
-### Clear/unset proxy
+## Clear/unset proxy
 ```json
 "proxy": {
   "http_proxy": "",
@@ -82,7 +83,7 @@ sudo rm -f /opt/k4all/setup-proxy.done
 sudo bash /root/fcos-k8s/scripts/setup-proxy.sh
 ```
 
-## Verification
+# Verification
 
 - Check systemd manager config file:
 ```bash
@@ -99,7 +100,7 @@ systemctl show kubelet -p Environment
 curl -I https://www.google.com
 ```
 
-## Troubleshooting
+# Troubleshooting
 - **Lines not in `proxy.conf`**: Ensure config has non-empty `.proxy.*` values; re-run setup.
 - **Service not honoring proxy**:
   - Inspect per-unit overrides in `/etc/systemd/system/<unit>.d/*.conf` that may override environment.
@@ -108,6 +109,6 @@ curl -I https://www.google.com
 - **Re-apply after edits**: Remove `/opt/k4all/setup-proxy.done` and re-run the setup script.
 - **Invalid JSON or missing keys**: Run the validator to get clear messages.
 
-## Security notes
+# Security notes
 - If using credentials in proxy URLs, prefer least-privilege accounts and avoid committing secrets to version control.
 - Consider using a secret manager or environment injection mechanism if extending beyond system-wide proxy.
