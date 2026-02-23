@@ -5,13 +5,13 @@ This page details the steps to perform a Kubernetes update in the K4all project.
 ## Normal Update - First Node
 The first node in the cluster requires the master components to be updated. This command targets the node responsible for managing the Kubernetes cluster.
 ```bash
-curl -s https://gist.githubusercontent.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12/raw/update-k8s-v1.sh | KUBERNETES_VERSION=1.32  bash
+curl -s https://gist.githubusercontent.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12/raw/update-k8s-v1.sh | KUBERNETES_VERSION=1.35  bash
 ```
 
 ## Normal Update - Other Nodes
 Other nodes are worker nodes and need only to update the node-specific components.
 ```bash
-curl -s https://gist.githubusercontent.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12/raw/update-k8s-v1.sh | KUBERNETES_VERSION=1.32 NODE_TYPE=node bash
+curl -s https://gist.githubusercontent.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12/raw/update-k8s-v1.sh | KUBERNETES_VERSION=1.35 NODE_TYPE=node bash
 ```
 
 ## Auto-updating Fedora CoreOS Patch Versions
