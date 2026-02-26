@@ -1,8 +1,6 @@
-# Upgrade Keycloak 23 → 26 + PostgreSQL 16 → 17 via ArgoCD
-
 Date: **26 February 2026**
 
-## Summary
+# Summary
 
 | Component   | Before                                           | After                                             |
 |-------------|--------------------------------------------------|---------------------------------------------------|
@@ -13,13 +11,13 @@ Date: **26 February 2026**
 | ArgoCD App  | `keycloak` (namespace `argocd`)                   | `keycloak` (namespace `argocd`)                    |
 | Ingress     | `https://<REDACTED>/`                             | `https://<REDACTED>/`                              |
 
-## Prerequisites
+# Prerequisites
 
 - `kubectl` configured with the cluster kubeconfig (`KUBECONFIG=/path/to/kubeconfig`)
 - Admin access to the Kubernetes cluster
 - ArgoCD Application `keycloak` with manual sync (no auto-sync)
 
-## Technical Context
+# Technical Context
 
 PostgreSQL 16 → 17 is a **major version upgrade**. The binary data files on disk
 (in the PVC `data-keycloak-postgresql-0`) are NOT compatible across major versions.
@@ -31,9 +29,9 @@ The migration path executed was:
 
 ---
 
-## Procedure
+# Procedure
 
-### Phase 1: Database backup
+## Phase 1: Database backup
 
 ```bash
 export KUBECONFIG=/path/to/kubeconfig
@@ -47,7 +45,7 @@ kubectl exec -n keycloak keycloak-postgresql-0 -- \
 ls -la keycloak_backup.dump
 ```
 
-### Phase 2: Stop services
+## Phase 2: Stop services
 
 Stop Keycloak first (it depends on PostgreSQL), then PostgreSQL.
 
@@ -65,7 +63,7 @@ kubectl get pods -n keycloak
 
 > **Note:** ArgoCD will not overwrite these changes because auto-sync is disabled.
 
-### Phase 3: Delete PVC
+## Phase 3: Delete PVC
 
 Delete the PVC containing PostgreSQL 16 binary data, which is incompatible with PostgreSQL 17.
 
@@ -156,9 +154,9 @@ spec:
                         - <REDACTED>
 ```
 
-### Phase 5: ArgoCD sync and database restore
+## Phase 5: ArgoCD sync and database restore
 
-#### 5a. Delete the old Keycloak StatefulSet
+### 5a. Delete the old Keycloak StatefulSet
 
 The updated chart modifies immutable fields in the StatefulSet. It must be deleted
 so ArgoCD can recreate it.
@@ -167,7 +165,7 @@ so ArgoCD can recreate it.
 kubectl delete statefulset keycloak -n keycloak --cascade=orphan
 ```
 
-#### 5b. First ArgoCD sync (with Keycloak at 0 replicas)
+### 5b. First ArgoCD sync (with Keycloak at 0 replicas)
 
 For this first sync, temporarily set `replicaCount: 0` in the ArgoCD Application
 values so that only PostgreSQL 17 is created.
@@ -185,7 +183,7 @@ kubectl get pods -n keycloak
 # Expected: keycloak-postgresql-0   1/1     Running
 ```
 
-#### 5c. Restore the database
+### 5c. Restore the database
 
 ```bash
 # Copy the dump into the pod (Windows workaround: use pipe with cat)
@@ -215,7 +213,7 @@ MSYS_NO_PATHCONV=1 kubectl exec -n keycloak keycloak-postgresql-0 -- \
 > that contain Linux paths (e.g. `/tmp/...`) to prevent automatic path conversion
 > by MSYS.
 
-### Phase 6: Full sync and Keycloak startup
+## Phase 6: Full sync and Keycloak startup
 
 Remove `replicaCount: 0` from the values and perform the final sync.
 
@@ -270,9 +268,9 @@ kubectl get statefulset keycloak-postgresql -n keycloak -o jsonpath='{.spec.temp
 
 ---
 
-## Issues Encountered and Solutions
+# Issues Encountered and Solutions
 
-### 1. Image not found for `bitnami/keycloak` and `bitnami/postgresql`
+## 1. Image not found for `bitnami/keycloak` and `bitnami/postgresql`
 
 **Problem:** The images `docker.io/bitnami/keycloak:26.x` and `docker.io/bitnami/postgresql:17.6.0-*`
 do not exist in the Docker Hub registry.
@@ -281,14 +279,14 @@ do not exist in the Docker Hub registry.
 Add `global.security.allowInsecureImages: true` in the Helm values to bypass
 the Bitnami chart's security check on non-standard images.
 
-### 2. `proxyHeaders` does not accept multiple values
+## 2. `proxyHeaders` does not accept multiple values
 
 **Problem:** Keycloak 26 does not accept `proxyHeaders: "xforwarded,forwarded"`.
 
 **Solution:** Use a single value: `proxyHeaders: xforwarded` (correct for nginx which
 uses the `X-Forwarded-*` headers).
 
-### 3. StatefulSet with immutable fields
+## 3. StatefulSet with immutable fields
 
 **Problem:** `kubectl apply` fails with "updates to statefulset spec for fields other
 than 'replicas'... are forbidden".
@@ -296,7 +294,7 @@ than 'replicas'... are forbidden".
 **Solution:** Delete the old StatefulSet with `--cascade=orphan` and let ArgoCD
 recreate it from the updated chart.
 
-### 4. `kubectl cp` does not work on Windows/Git Bash
+## 4. `kubectl cp` does not work on Windows/Git Bash
 
 **Problem:** Paths are incorrectly translated by MSYS.
 
@@ -305,7 +303,7 @@ files into pods, and `MSYS_NO_PATHCONV=1` for exec commands with Linux paths.
 
 ---
 
-## Rollback
+# Rollback
 
 In case a rollback is needed:
 
