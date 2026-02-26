@@ -1,5 +1,3 @@
-Date: **26 February 2026**
-
 # Summary
 
 | Component   | Before                                           | After                                             |
