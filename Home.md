@@ -21,3 +21,6 @@ I hope these resources help you maximize your home Kubernetes cluster!
 You can find some informations about installation here: 
 - [Geeky Stuff: Build Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Build-Process) 
 - [Geeky Stuff: Installation Process](https://github.com/gpillon/k4all/wiki/Geeky-Stuff:-Installation-Process)
+
+## Other sketches:
+ [Upgrade Keycloak 23 → 26 + PostgreSQL 16 → 17 via ArgoCD](Upgrade-Keycloak-23-→-26---PostgreSQL-16-→-17-via-ArgoCD)
