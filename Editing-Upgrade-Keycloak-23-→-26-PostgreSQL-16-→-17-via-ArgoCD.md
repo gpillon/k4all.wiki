@@ -69,7 +69,7 @@ Delete the PVC containing PostgreSQL 16 binary data, which is incompatible with 
 kubectl delete pvc data-keycloak-postgresql-0 -n keycloak
 ```
 
-### Phase 4: Update the ArgoCD Application
+## Phase 4: Update the ArgoCD Application
 
 Modify the ArgoCD Application configuration with the new parameters.
 
