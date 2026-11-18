@@ -18,7 +18,7 @@ During installation you can choose one of these HA modes:
   Sets up a virtual IP for the API server using [kubevip](https://github.com/kube-vip/kube-vip).
   - From v2.4.0, kube-vip runs on **every control plane**. `join_cluster.sh` writes it right after a control plane joins, and `k4all-upgrade` writes it again after every upgrade hop (`k4all-upgrade kube-vip-manifest`). Up to v2.3.0 only the bootstrap node runs it.
   - From v2.4.0 kube-vip also announces Traefik's dedicated IP: see [MetalLB Configuration](MetalLB-Configuration).
-  - On v2.0 – v2.2.3, read [Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](https://github.com/gpillon/k4all/wiki/Known-issue:-kube-vip-on-HA-clusters-(v2.0–v2.2.3)).
+  - On v2.0 – v2.2.3, read [Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters).
 
 - **[keepalived](https://www.keepalived.org/)**
   Uses [keepalived](https://www.keepalived.org/) to manage virtual IPs.

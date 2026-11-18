@@ -8,7 +8,7 @@ This repository is dedicated to documenting and guiding the setup and configurat
 - **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder, `k4all-upgrade`, upgrades from Headlamp
 - **[Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0))**: what changes, and how to move your Ingresses
 - **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0)
-- **[Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](https://github.com/gpillon/k4all/wiki/Known-issue:-kube-vip-on-HA-clusters-(v2.0–v2.2.3))**: read it before the bridge
+- **[Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters)**: read it before the bridge
 - The full upgrade reference is in the repo: [docs/upgrades.md](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md)
 
 ## FAQ

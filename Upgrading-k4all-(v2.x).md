@@ -16,7 +16,7 @@ Nodes on v2.0 – v2.2.3 don't have `k4all-upgrade` yet. Move them to the v2.2.4
 curl -fsSL https://github.com/gpillon/k4all/releases/download/v2.2.4/k4all-bridge.sh | sudo bash -s -- --now
 ```
 
-- **HA cluster with kube-vip?** Read [Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](https://github.com/gpillon/k4all/wiki/Known-issue:-kube-vip-on-HA-clusters-(v2.0–v2.2.3)) first.
+- **HA cluster with kube-vip?** Read [Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters) first.
 - One node at a time: the bootstrap node, then the other control planes, then the workers. Each one Ready again before the next.
 - The bridge reboots the node **without a drain**. On a cluster with more nodes, drain the node first and uncordon it once it is Ready on v2.2.4:
   ```bash
