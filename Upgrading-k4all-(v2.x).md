@@ -39,8 +39,9 @@ Every minor release (`v2.Y.0`) is a mandatory stop: **no skipping**. Patch relea
 | v2.4.0 | First sync of the cluster components: k4all-operator v0.5.0 (with ClusterUpgrade), the [Headlamp plugin](Headlamp-plugin), every component pinned and updated. **Traefik replaces ingress-nginx**: see [Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0)). kube-vip now belongs to the host. |
 | v2.5.0 | Fedora 45. |
 | v2.6.0 | Kubernetes 1.36 (and CRI-O 1.36). ingress-nginx leaves the release manifest. |
+| v2.6.1 | Patch: k4all-operator v0.5.1, which also removes the empty `ingress-nginx` namespace that v2.4.0 left behind. Fixes how `k4all-upgrade` matches a staged image when the upgrade graph pins images by digest. |
 
-So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0: four hops, one reboot each.
+So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.1: five hops, one reboot each. v2.6.1 is a patch: nodes in `mode: auto` take it by themselves in their window.
 
 The notes of each release are on the [Releases](https://github.com/gpillon/k4all/releases) page.
 

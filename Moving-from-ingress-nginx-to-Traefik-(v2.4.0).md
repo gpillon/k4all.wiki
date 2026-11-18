@@ -10,6 +10,7 @@ The full details are in [docs/upgrades.md, Ingress: Traefik](https://github.com/
 - **The routes are down in between.** Traefik comes after the first upgrade step of the CNI and of cert-manager, and after MetalLB, metrics-server, nmstate and TopoLVM. Plan for some minutes without routes.
 - The Traefik image ships with the node image, so Traefik doesn't wait for a pull.
 - From v2.6.0 the release manifest doesn't list ingress-nginx any more. Every cluster went through v2.4.0 (a mandatory stop), which uninstalled it.
+- v2.4.0 leaves an empty `ingress-nginx` namespace behind. From v2.6.1, k4all-operator v0.5.1 removes it once, when only the leftovers of the uninstall are in it; with your own objects inside, it stays.
 
 ## k4all's own routes
 
