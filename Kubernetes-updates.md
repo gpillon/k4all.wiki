@@ -1,5 +1,7 @@
 # K4all Kubernetes Update Procedure
 
+> **v1 (Fedora CoreOS) only.** This page and its gist are for k4all v1. On v2.x (bootc) nodes upgrade with `k4all-upgrade`, one release at a time: see [Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x)).
+
 This page details the steps to perform a Kubernetes update in the K4all project. ( [update-k8s](https://gist.github.com/gpillon/6ff433c6a6103ab58ec2edbbbf722f12) Gist)
 
 ## Normal Update - First Node

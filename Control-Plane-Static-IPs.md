@@ -2,7 +2,7 @@ If static IPs are used for the control plane nodes in a Kubernetes cluster, it i
 
 - Manually configuring the DNS server involves adding an entry for the control plane hostname and IP address in your DNS server configuration. This ensures that all nodes in the cluster can resolve the control plane hostname(s) correctly.
 
-- (Preferred) Enabling **kube-vip** automates this process by managing a highly available virtual IP (VIP) for the control plane nodes and ensures seamless resolution and accessibility (you can enable kube-vip editing the config at startup, when installing bootstrap node).
+- (Preferred) Enabling **kube-vip** automates this process by managing a highly available virtual IP (VIP) for the control plane nodes and ensures seamless resolution and accessibility (on v2.x you enable kube-vip when you install the bootstrap node: choose KubeVIP under High Availability in the K4All screen of the attended ISO, or use `--ha=kubevip` in a kickstart. See [How to Scale your Cluster](How-to-Scale-your-Cluster)).
 
 Choose the approach that fits best with your environment and operational needs.
 

@@ -1,5 +1,7 @@
 ### Running K4all Locally on macOS
 
+> **v1 (Fedora CoreOS) only.** These steps use the v1 qcow2 images. v2.x releases ship ISOs only: see [Which ISO](https://github.com/gpillon/k4all#which-iso) in the README.
+
 To run K4all on your Mac, you need to follow the steps outlined below. This guide will help you set up the environment and run the K4all virtual machine using QEMU.
 
 #### Prerequisites

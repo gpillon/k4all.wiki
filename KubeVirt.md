@@ -1,6 +1,22 @@
 OFC, [kubevirt](https://kubevirt.io/user-guide/) WORKS! :D 
 
-From Version 1.4.0 Kubevirt is a selectable feature in k4all; just set
+From Version 1.4.0 Kubevirt is a selectable feature in k4all.
+
+On v2.x, turn it on:
+- at install: "Enable KubeVirt (virtualization)" in the K4All screen of the attended ISO, or `--virt` in a kickstart;
+- later: **Virtualization** in Headlamp (**k4all > Settings > Features**, see [Headlamp plugin](Headlamp-plugin)), or in the ClusterConfig:
+
+```yaml
+spec:
+  features:
+    virt:
+      enabled: true
+      emulation: auto
+```
+
+The k4all-operator then installs KubeVirt, CDI, virtctl and kubevirt-manager.
+
+On v1 (Fedora CoreOS), set
 
 ```json
 ...
@@ -13,15 +29,13 @@ From Version 1.4.0 Kubevirt is a selectable feature in k4all; just set
 ...
 ```
 
-And then go to "https://kubevirt-mananger.<YOUR-IP>.nip.io" to open the dashboard
+in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`. And then go to "https://kubevirt-manager.<YOUR-IP>.nip.io" to open the dashboard
 
 ## Upload n image
 ```bash
 curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
 virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
 ```
-
-in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`
 
 ## Cirros Sample VM:
 

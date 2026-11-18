@@ -1,3 +1,5 @@
+> On v2.x the OVS CNI is optional. Turn on **OVS secondary networks** in Headlamp (**k4all > Settings > Features**, see [Headlamp plugin](Headlamp-plugin)), or set `spec.features.ovsCni.enabled: true` in the ClusterConfig. The example uses the `ovs-bridge` bridge, which nodes have when the OVS bridge is on (`spec.features.ovsBridge.enabled`, the default, chosen at install).
+
 To configure a VLAN, you first need to create a NetworkAttachmentDefinition that specifies the network details. Here is an example (you can paste directy in the Kubernetes dashboard):
 
 ```yaml

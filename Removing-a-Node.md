@@ -34,6 +34,6 @@ take note on the _etcd-member-id_ of the node you removed (eg. "3cce9d6104afe4be
 
 # Step 5: Remove etcd member
 ```bash
-kubectl exe <etcd-pod-name> -n kube-system -- etcdctl --cacert /etc/kubernetes/pki/etcd/ca.crt --cert /etc/kubernetes/pki/etcd/peer.crt --key /etc/kubernetes/pki/etcd/peer.key member remove <etcd-member-id>
+kubectl exec <etcd-pod-name> -n kube-system -- etcdctl --cacert /etc/kubernetes/pki/etcd/ca.crt --cert /etc/kubernetes/pki/etcd/peer.crt --key /etc/kubernetes/pki/etcd/peer.key member remove <etcd-member-id>
 ```
 

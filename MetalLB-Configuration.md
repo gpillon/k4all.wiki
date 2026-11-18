@@ -19,3 +19,11 @@ spec:
 ```
 
 With this setup, MetalLB is now able to allocate IP addresses for LoadBalancer services within the specified range.
+
+## Ingress IP on HA clusters with kube-vip (v2.4.0 and later)
+
+On HA clusters with kube-vip, from v2.4.0, the ingress IP (Traefik's dedicated IP, `spec.ingress.traefik.dedicatedIP`) is announced by kube-vip, not by MetalLB: its Service gets kube-vip's class, `kube-vip.io/kube-vip-class`.
+
+kube-vip holds the API VIP and the LoadBalancer Services of that class. MetalLB takes the Services without a class, so no address has two announcers. Your own LoadBalancer Services, without a class, stay with MetalLB.
+
+More: [Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0)) and [docs/upgrades.md, kube-vip on HA clusters](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md#kube-vip-on-ha-clusters).

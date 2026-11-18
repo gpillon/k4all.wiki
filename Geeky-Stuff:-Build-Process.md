@@ -1,5 +1,7 @@
 # K4all Build Process: Two-Stage Ignition
 
+> **v1 (Fedora CoreOS) only.** This page describes the v1 build (Butane/Ignition on Fedora CoreOS). v2.x is a bootc image installed through Anaconda with the K4All addon: see [bootc/README.md](https://github.com/gpillon/k4all/blob/main/bootc/README.md), [k4all-anaconda-addon/README.md](https://github.com/gpillon/k4all/blob/main/k4all-anaconda-addon/README.md) and the [Building](https://github.com/gpillon/k4all#building) section of the README.
+
 The k4all build process involves two distinct ignition configurations that serve different purposes:
 
 ## 1. Installation Image Ignition (`install.bu -> install.ign`)

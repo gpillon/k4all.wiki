@@ -1,5 +1,7 @@
 # K4all Installation Phases
 
+> **v1 (Fedora CoreOS) only.** This page describes the v1 installation. On v2.x the K4All Anaconda addon writes `/etc/k4all-config.yaml` and `/etc/node-type`, then after the reboot systemd units and the [k4all-operator](https://github.com/gpillon/k4all-operator) bring up the cluster: see [bootc/README.md](https://github.com/gpillon/k4all/blob/main/bootc/README.md) and [k4all-anaconda-addon/README.md](https://github.com/gpillon/k4all/blob/main/k4all-anaconda-addon/README.md).
+
 The installation process is divided into phases and varies by node type (bootstrap, control, worker). Each phase is managed by systemd services.
 
 ## Common Installation Phases (All Node Types)
