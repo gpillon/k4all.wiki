@@ -5,9 +5,16 @@
 This repository is dedicated to documenting and guiding the setup and configuration of a home Kubernetes cluster. Here, you'll find detailed guides and specific configurations for utilizing Kubernetes in a smaller scale environment, ideal for development, testing, or learning purposes.
 
 ## Upgrades and v2.x news
-- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder, `k4all-upgrade`, upgrades from Headlamp
+
+The current release is **v2.7.2** (Kubernetes 1.36.7). Before you upgrade to it, read [Before you upgrade to v2.7.2](Upgrading-k4all-(v2.x)#before-you-upgrade-to-v272).
+
+- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder up to v2.7.2, `k4all-upgrade`, upgrades from Headlamp, upgrade readiness
+- **[Storage (v2.7.x)](Storage-(v2.7.x))**: TopoLVM, Rook/Ceph, NFS StorageClasses and the default StorageClass
+- **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0), with Hangar and Cairn (from v2.7.0)
+- **[KubeVirt](KubeVirt)**: Hangar replaces kubevirt-manager (v2.7.0), Hangar's guest bridge (v2.7.2)
+- **[MetalLB Configuration](MetalLB-Configuration)**: the ingress pool, and no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
+- **[How to Scale your Cluster](How-to-Scale-your-Cluster)**: an API endpoint name must resolve on every node, the step before v2.7.2 for one control plane with Cilium
 - **[Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0))**: what changes, and how to move your Ingresses
-- **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0)
 - **[Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters)**: read it before the bridge
 - The full upgrade reference is in the repo: [docs/upgrades.md](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md)
 
