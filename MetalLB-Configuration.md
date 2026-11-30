@@ -27,3 +27,18 @@ On HA clusters with kube-vip, from v2.4.0, the ingress IP (Traefik's dedicated I
 kube-vip holds the API VIP and the LoadBalancer Services of that class. MetalLB takes the Services without a class, so no address has two announcers. Your own LoadBalancer Services, without a class, stay with MetalLB.
 
 More: [Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0)) and [docs/upgrades.md, kube-vip on HA clusters](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md#kube-vip-on-ha-clusters).
+
+## The ingress pool (v2.7.2 and later)
+
+Traefik's dedicated IP (`spec.ingress.traefik.dedicatedIP`) comes from MetalLB's pool `metallb-system/k4all-ingress-pool`. From v2.7.2 that pool no longer auto-assigns: only a Service that asks for the address by name gets it, so no other LoadBalancer Service can take the ingress's IP. A Service that took it before the hop keeps it until it is made again.
+
+For your own LoadBalancer Services, use a pool of your own, as above.
+
+## Cilium clusters: no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
+
+On a cluster with Cilium where Traefik has a dedicated IP, **don't create a CiliumLoadBalancerIPPool** ([#176](https://github.com/gpillon/k4all/issues/176), until v2.8.0). As soon as any such pool exists, Cilium's LB IPAM takes Traefik's Service too, and MetalLB and Cilium fight over it: the ingress address comes and goes many times a second, and requests to it fail. A LoadBalancer Service of yours without a class flaps between the two as well.
+
+- This holds even for a pool whose `serviceSelector` takes only the Services with Cilium's class (`io.cilium/l2-announcer`): the pool alone starts it. Deleting the pool stops it.
+- For other LoadBalancer Services on such a cluster, use a MetalLB IPAddressPool of your own, with an L2Advertisement for it.
+
+More: [docs/upgrades.md, Ingress: Traefik](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md#ingress-traefik-v240).
