@@ -14,7 +14,13 @@ spec:
       emulation: auto
 ```
 
-The k4all-operator then installs KubeVirt, CDI, virtctl and kubevirt-manager.
+The k4all-operator then installs KubeVirt, CDI and virtctl, and the VM console: from v2.7.0 [Hangar](#hangar-v270-and-later), with Hangar's node agent and snapshot-controller; up to v2.6.x kubevirt-manager.
+
+A few things that changed on v2.x:
+
+- **v2.6.5**: `emulation: auto` uses KVM on the nodes that have it. Before, every cluster ran its VMs in software emulation. A manual edit of `useEmulation` in the KubeVirt CR is reverted: set `features.virt.emulation` instead (`auto`, `"true"`, `"false"`).
+- **v2.6.6**: turning Virtualization off is refused while VMs or their disks exist. On a cluster where it was turned off on v2.6.5 or earlier ([#94](https://github.com/gpillon/k4all/issues/94)), follow the data-safe recovery in that issue before you turn it on again: the usual fix, clearing finalizers, deletes the VM disks.
+- **v2.7.0**: the **Virtualization** page of the [Headlamp plugin](Headlamp-plugin) sets the KubeVirt feature gates, where the VMs keep their EFI and TPM state, and the metadata service for VMs (instance metadata, SSH keys and tokens, in the OpenStack and EC2 formats). The metadata service is on for new installs with Virtualization, and off on existing clusters until you turn it on. See [docs/headlamp-plugin.md, Virtualization settings](https://github.com/gpillon/k4all/blob/main/docs/headlamp-plugin.md#virtualization-settings-v270).
 
 On v1 (Fedora CoreOS), set
 
@@ -30,6 +36,38 @@ On v1 (Fedora CoreOS), set
 ```
 
 in your config `/etc/k4all-config.json` and run script `/usr/local/bin/setup-feature-virt.sh`. And then go to "https://kubevirt-manager.<YOUR-IP>.nip.io" to open the dashboard
+
+## Hangar (v2.7.0 and later)
+
+[Hangar](https://github.com/kalik1/hangar) is the VM console in Headlamp. It replaced kubevirt-manager in v2.7.0 (Hangar 0.1.1), and comes with Virtualization.
+
+At the v2.7.0 hop the operator removes kubevirt-manager, unless it is `management: Unmanaged` in the ReleaseManifest. It keeps what is still in use (the PriorityClasses `vm-standard` and `vm-preemptible` that its VMs name, its image catalog while it holds images, its namespace while your objects are in it), and the **Components** page lists it. VMs, VMIs, DataVolumes and PVCs are not touched. A cluster restored from 1.x has kubevirt-manager Unmanaged already: it keeps running next to Hangar, and removing it is up to you. Details: [docs/release-notes/v2.7.0.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.0.md).
+
+`hangar-node-agent` is a privileged DaemonSet (namespace `hangar-system`) behind Hangar's Hardware tab and PCI passthrough. To leave it out, set `features.virt.hangar.nodeAgent: false`.
+
+### Hangar 0.2.0 (v2.7.2)
+
+- **The Guest tab**: what the VM's QEMU guest agent reports: the OS, CPUs and load, memory, disks, filesystems, network interfaces, logged-in users, SSH keys.
+- **The Files tab**: the VM's files next to your PC's, copies both ways, and edit on your PC with each save written back. In Firefox and Safari, the VM's side only: upload and download.
+- **Published ports** (Configure → Published ports): a VM's ports inside the cluster, on every host's port, on an address of its own, or at a web address through the ingress, with a certificate from a cert-manager issuer.
+- **The console resizes the VM's desktop** to its window, with the VirtIO video card.
+- **The New VM wizard** adds the user `k4all` through cloud-init and installs the guest agent on Ubuntu and Debian.
+
+The Guest and Files tabs go through Hangar's **guest bridge**, the component `hangar-guest-bridge`: one pod per node, behind an API that the API server checks against the user's RBAC. k4all installs it with Virtualization. To leave it out:
+
+```yaml
+spec:
+  features:
+    virt:
+      hangar:
+        guestBridge: false    # absent: installed with Virtualization
+```
+
+or turn off **Hangar guest bridge** on the Virtualization page.
+
+The Files tab needs the role `hangar-guest-admin`, which no other role includes: bind it on its own, next to `hangar-viewer`. Where the guest agent runs as root (Debian, Ubuntu) or SYSTEM (Windows), that role is root on the VM's files, so bind it as strictly as root SSH into that guest. On Fedora and the RHEL family SELinux confines the agent, and the Files tab offers the guest-side change that lets it reach every file.
+
+Windows guests were not tested with the Guest and Files tabs and the console resize in v2.7.2 ([kalik1/hangar#19](https://github.com/kalik1/hangar/issues/19)). The full guide, with the roles and the limits: [docs/guest-bridge.md](https://github.com/gpillon/k4all/blob/main/docs/guest-bridge.md).
 
 ## Upload n image
 ```bash
