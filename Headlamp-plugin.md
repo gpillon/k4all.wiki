@@ -1,29 +1,69 @@
 # Headlamp plugin
 
-From v2.4.0 the Headlamp dashboard has a **k4all** section. It shows the state of the cluster, runs upgrades and changes the common settings, without editing YAML.
+From v2.4.0 the Headlamp dashboard has a **k4all** section. It shows the state of the cluster, runs upgrades and changes the common settings, without editing YAML. From v2.7.0 Headlamp also comes with two more plugins: [Hangar](#hangar-and-cairn), the VM console, and [Cairn](#hangar-and-cairn), the Ceph console.
 
 The full user guide is [docs/headlamp-plugin.md](https://github.com/gpillon/k4all/blob/main/docs/headlamp-plugin.md). Developer notes: [DESIGN.md](https://github.com/gpillon/k4all/blob/main/headlamp-plugin/DESIGN.md) and [DISTRIBUTION.md](https://github.com/gpillon/k4all/blob/main/headlamp-plugin/DISTRIBUTION.md).
 
+## Versions
+
+| k4all | k4all addon | What it adds |
+|---|---|---|
+| v2.4.0 | the first release | Overview, Upgrades, Settings, Components |
+| v2.7.0 | 0.2.0 | the Virtualization, Node settings and Storage pages |
+| v2.7.1 | 0.2.1 | Node settings says when dedicated CPUs for VMs lack KubeVirt's `CPUManager` gate |
+| v2.7.2 | 0.3.0 | **Before you upgrade** and **Settings → Upgrades**; on Storage the NFS servers, the default StorageClass and the new Rook options; the guest bridge switch on Virtualization |
+
 ## Where to find it
 
-Open Headlamp on NodePort 32323 (`https://<node-ip>:32323/`) and log in with the admin token (as root):
+Open Headlamp on NodePort 32323 (`https://<node-ip>:32323/`) and log in with the admin token. A control plane shows it at root's login (`sudo -i`), or, as root:
 
 ```bash
-kubectl get secret admin-user -n headlamp -o jsonpath='{.data.token}' | base64 -d
+kubectl get secret headlamp-admin-token -n headlamp -o jsonpath='{.data.token}' | base64 -d
 ```
 
-The **k4all** entry is in the sidebar, with four pages. Headlamp's Node page also gets a k4all section: role, release, upgrade phase, network interfaces.
+On a cluster restored from 1.x the Secret is `admin-user`. From v2.7.2, `sudo k4all-login-info` prints whichever one exists.
+
+The **k4all** entry is in the sidebar. Headlamp's Node page also gets a k4all section: role, release, upgrade phase, network interfaces.
 
 ## Pages
 
 | Page | What it's for |
 |---|---|
 | **Overview** | The k4all release, whether an upgrade is available or running, health, components, features, ingress, and each node with its release and upgrade phase. |
-| **Upgrades** | Move every node to a newer k4all release and follow it. See [Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x)#from-headlamp-with-a-clusterupgrade-v240-and-later). |
-| **Settings** | Features (Virtualization, Argo CD, OVS secondary networks), ingress (dedicated IP, default IngressClass, Ingresses still on the `nginx` class), Cilium options. |
-| **Components** | Every component of the release: state, versions, Helm value overrides that survive upgrades, management (Managed, Unmanaged, Removed), re-apply. |
+| **Upgrades** | Move every node to a newer k4all release and follow it. From v2.7.2 it starts with **Before you upgrade**. See [Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x)#from-headlamp-with-a-clusterupgrade-v240-and-later). |
+| **Settings** | Features (Virtualization, Argo CD, OVS secondary networks), ingress (dedicated IP, default IngressClass, Ingresses still on the `nginx` class), Cilium options. From v2.7.0 it links the three pages below, and warns when Cilium's pod addresses overlap another network (`PodNetworkOverlap`). From v2.7.2 **Settings → Upgrades** sets the mode of each fix. |
+| **Virtualization** (v2.7.0) | The Virtualization switch and emulation, the KubeVirt feature gates k4all turns on or off, where the VMs' EFI/TPM state lives, Hangar's node agent (and from v2.7.2 its guest bridge), the metadata service for VMs. See [KubeVirt](KubeVirt). |
+| **Node settings** (v2.7.0) | Max pods, CPU manager, reserved CPUs, topology manager, hugepages, IOMMU, the same on every node. It shows the plan before you save, then the rollout, one node at a time. |
+| **Storage** (v2.7.0) | Rook/Ceph: turn it on, which disks it takes, what to do below 3 nodes. From v2.7.2 also named devices, the Ceph CSI image, the crash collector, monitoring, CephFS, the NFS servers and the default StorageClass. See [Storage (v2.7.x)](Storage-(v2.7.x)). |
+| **Components** | Every component of the release: state, versions, Helm value overrides that survive upgrades, management (Managed, Unmanaged, Removed), re-apply. Components the release removed (ingress-nginx, kubevirt-manager) are hidden unless you turn on "Show removed". |
 
 The Ingresses still on the `nginx` class have a **Switch to traefik** button: see [Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0)).
+
+## Before you upgrade (v2.7.2)
+
+From v2.7.2 the operator checks what each node's drain and reboot would do. **Before you upgrade**, on the Upgrades page, shows its verdict and a card per node, in upgrade order: what stops the drain, what disrupts a workload, and what is good to know, each with its fixes.
+
+- When you start an upgrade, the review begins with the same cards. **Approve all safe fixes** picks every fix without downtime. The choices count for that release only.
+- While the upgrade runs, a node that waits shows what holds it, with **Apply fix** and **Accept**. **What k4all changed** lists every fix k4all applied, and **Put back now** restores one at once.
+- **Settings → Upgrades** sets the mode of each fix: *auto*, *ask* (the default) or *off*.
+
+More in [Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x)#upgrade-readiness) and in [docs/headlamp-plugin.md, Before you upgrade](https://github.com/gpillon/k4all/blob/main/docs/headlamp-plugin.md#before-you-upgrade-from-v272).
+
+## Storage (v2.7.0, NFS from v2.7.2)
+
+- **Rook/Ceph**: turn it on, pick the disks (a regular expression, or from v2.7.2 named devices, logical volumes included), and whether to create it below 3 nodes (**Below 3 nodes: Allow**, with no redundancy). Once the Ceph cluster exists, the page says **Created: manage it in Cairn**.
+- From v2.7.2: the **Ceph CSI image** (Auto picks the build for older CPUs), the **crash collector**, **monitoring** for a Prometheus Operator you run, and **CephFS**.
+- **NFS servers** (v2.7.2): each entry becomes a StorageClass on one export of one server. The **probe** checks each server from two nodes and says in words what is wrong. **Probe now** runs it again.
+- **Default storage class** (v2.7.2): the class of the claims that name none. Not set, TopoLVM stays the default.
+
+What these do: [Storage (v2.7.x)](Storage-(v2.7.x)).
+
+## Hangar and Cairn
+
+Both are Headlamp plugins that the k4all release installs and updates, like every component.
+
+- **[Hangar](https://github.com/kalik1/hangar)**, the VM console, comes with Virtualization. It replaced kubevirt-manager in v2.7.0 (Hangar 0.1.1). k4all v2.7.2 brings Hangar 0.2.0, with the Guest and Files tabs, published ports and the console that resizes the VM's desktop. See [KubeVirt](KubeVirt#hangar-v270-and-later).
+- **[Cairn](https://github.com/kalik1/cairn)**, the Ceph console, comes with Rook (Cairn 0.1.1 in v2.7.0). Once k4all has created the Ceph cluster, Cairn manages it: disks, pools, daemon counts, Ceph settings. Cairn 0.1.2, in v2.7.2, shows what k4all v2.7.2 owns: the monitoring fields, the CSI image k4all picks, and that the CephFS class needs CephFS turned on in the k4all addon.
 
 ## How changes work
 
@@ -38,15 +78,18 @@ The admin token can do everything. For other users, bind one of the ClusterRoles
 | Role | Can |
 |---|---|
 | `k4all-viewer` | see every page |
-| `k4all-editor` | also change settings, overrides, management, re-apply, and switch Ingresses to traefik |
-| `k4all-upgrader` | also start, pause, resume, stop and retry upgrades |
+| `k4all-editor` | also change settings, overrides, management, re-apply, and switch Ingresses to traefik; from v2.7.2 also **Settings → Upgrades** |
+| `k4all-upgrader` | also start, pause, resume, stop and retry upgrades; from v2.7.2 also check again, approve fixes, accept, and put back now |
+
+Controls a user may not use are disabled, with the reason. The crash collector's **Turn on** / **Turn off** needs `patch` on the CephCluster (Cairn's `cairn-editor`, or the admin token).
 
 ## What it doesn't do (yet)
 
-- **Switching the CNI** (Calico, Cilium) and **turning the OVS bridge on or off**. These are read-only for now, marked "Coming with k4all-operator v0.6.0": k4all v2.4.0 pins k4all-operator v0.5.0, which can't do them yet. The same rows become editable once the cluster runs that future operator.
+- **Switching the CNI** (Calico, Cilium) and **turning the OVS bridge on or off**. These are read-only, marked "coming with k4all-operator v0.8.0". The same rows become editable once the cluster runs that operator.
 - **Install-time settings** (pod and service networks, API endpoint, HA, firewalld, proxy). They're shown read-only, with the reason.
 - **Running a hop on a node directly.** The plugin sets the ClusterUpgrade target; the k4all-operator and `k4all-upgrade` on each node do the rest. When a node gets stuck, the fix is on the node: the page shows the commands to run.
 - **Editing component versions or values in the ReleaseManifest.** The next release sync would overwrite them. Use the Helm value overrides in **Components**: they survive upgrades.
+- **Older operators**: the Virtualization, Node settings and Storage pages need k4all-operator v0.6.0 (k4all v2.7.0), and the NFS servers and the default StorageClass need v0.7.0 (k4all v2.7.2). With an older operator they say so and are read-only.
 - **Clusters before v2.4.0** have no plugin. Upgrade them from the command line first.
 
 ## Updates of the plugin
