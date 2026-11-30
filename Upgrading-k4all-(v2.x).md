@@ -131,6 +131,18 @@ From v2.7.0 the node that runs the k4all-operator goes last among the nodes of i
 
 v2.7.2 is a patch. Nodes in `mode: auto` take it in their window; otherwise use `sudo k4all-upgrade run` or a ClusterUpgrade. A v2.7.0 or v2.7.1 node hops straight to it. Nodes on v2.6.x reach it through v2.7.0, which stays a mandatory stop. The full notes: [docs/release-notes/v2.7.2.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.2.md).
 
+### Every node: kubelet's CRI socket, a step before the hop
+
+On every node, before the hop into v2.7.2 or a change of `spec.nodes`, make sure `/var/lib/kubelet/instance-config.yaml` names CRI-O's socket. A node restored from 1.x may not have the file. kubeadm 1.36 keeps the node's CRI socket there, and where the file is missing (and `kubeadm-flags.env` names no `--container-runtime-endpoint`) it writes an empty endpoint: kubelet then restarts without its container runtime, and the node stays NotReady. v2.7.2 repairs this by itself after the hop's reboot, but on v2.7.0 and v2.7.1 a node-settings rollout runs kubeadm with no such repair. As root, on each node (it changes nothing where the file names the socket, and needs no restart):
+
+```bash
+f=/var/lib/kubelet/instance-config.yaml
+grep -qs '^containerRuntimeEndpoint: *"\?unix://' "$f" \
+  || printf 'containerRuntimeEndpoint: "unix:///var/run/crio/crio.sock"\n' > "$f"
+```
+
+A node whose kubelet already lost it logs `validate CRI v1 runtime API for endpoint "unix:///run/containerd/containerd.sock"` in `journalctl -u kubelet`. The recovery is in the notes, under *Fixed in v2.7.2* ([#185](https://github.com/gpillon/k4all/issues/185)), and in [docs/upgrades.md, kubelet's CRI endpoint](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md#kubelets-cri-endpoint-the-hop-into-v272).
+
 ### Cilium with one control plane and workers: a step before the hop
 
 On a cluster with Cilium, **one** control-plane node and one or more workers, give Cilium the API server's endpoint **before** the hop into v2.7.2, whether a ClusterUpgrade or `k4all-upgrade run` drives it. With kube-proxy replacement on (k4all's default with Cilium), the workers' Cilium agents lose the `kubernetes` Service whenever the only API server restarts. The hop can then hold before the bootstrap node's reboot: kubeadm's preflight fails on its health-check Job, whose pod runs on a worker.
