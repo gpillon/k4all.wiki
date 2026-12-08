@@ -6,12 +6,12 @@ This repository is dedicated to documenting and guiding the setup and configurat
 
 ## Upgrades and v2.x news
 
-The current release is **v2.7.2** (Kubernetes 1.36.7). Before you upgrade to it, read [Before you upgrade to v2.7.2](Upgrading-k4all-(v2.x)#before-you-upgrade-to-v272).
+The current release is **v2.7.3** (Kubernetes 1.36.7). Nodes on v2.7.0 or v2.7.1 take v2.7.2 first: before that hop, read [Before you upgrade to v2.7.2](Upgrading-k4all-(v2.x)#before-you-upgrade-to-v272).
 
-- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder up to v2.7.2, `k4all-upgrade`, upgrades from Headlamp, upgrade readiness
+- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder up to v2.7.3, `k4all-upgrade`, upgrades from Headlamp, upgrade readiness
 - **[Storage (v2.7.x)](Storage-(v2.7.x))**: TopoLVM, Rook/Ceph, NFS StorageClasses and the default StorageClass
 - **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0), with Hangar and Cairn (from v2.7.0)
-- **[KubeVirt](KubeVirt)**: Hangar replaces kubevirt-manager (v2.7.0), Hangar's guest bridge (v2.7.2)
+- **[KubeVirt](KubeVirt)**: Hangar replaces kubevirt-manager (v2.7.0), Hangar's guest bridge (v2.7.2), the remote desktop console (v2.7.3)
 - **[MetalLB Configuration](MetalLB-Configuration)**: the ingress pool, and no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
 - **[How to Scale your Cluster](How-to-Scale-your-Cluster)**: an API endpoint name must resolve on every node, the step before v2.7.2 for one control plane with Cilium
 - **[Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0))**: what changes, and how to move your Ingresses

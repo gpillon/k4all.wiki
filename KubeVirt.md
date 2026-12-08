@@ -69,6 +69,14 @@ The Files tab needs the role `hangar-guest-admin`, which no other role includes:
 
 Windows guests were not tested with the Guest and Files tabs and the console resize in v2.7.2 ([kalik1/hangar#19](https://github.com/kalik1/hangar/issues/19)). The full guide, with the roles and the limits: [docs/guest-bridge.md](https://github.com/gpillon/k4all/blob/main/docs/guest-bridge.md).
 
+### Hangar 0.3.0 (v2.7.3)
+
+- **The remote desktop (RDP) console** in the browser. A guest bridge pod tunnels it to the VM's RDP port over the cluster network, so nothing is published outside the cluster. You sign in with the guest's own account: the password is never stored, and the bridge never sees the sign-in. It has H.264, sound and the clipboard both ways. It needs the role `hangar-vm-operator`; `hangar-viewer` sees whether a VM answers.
+- **Windows' Remote Desktop turned on from Hangar** (Configure → Remote desktop (RDP) → In Windows, with `hangar-guest-admin`), and 60 frames per second. Both can be undone.
+- Remote desktop sessions hold an API server seat for their whole life: the guest bridge brings the FlowSchema and PriorityLevelConfiguration `hangar-remote-desktop`, so they compete only with each other.
+
+The guide: [docs/guest-bridge.md](https://github.com/gpillon/k4all/blob/main/docs/guest-bridge.md), *The remote desktop*.
+
 ## Upload n image
 ```bash
 curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img

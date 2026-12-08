@@ -12,6 +12,7 @@ The full user guide is [docs/headlamp-plugin.md](https://github.com/gpillon/k4al
 | v2.7.0 | 0.2.0 | the Virtualization, Node settings and Storage pages |
 | v2.7.1 | 0.2.1 | Node settings says when dedicated CPUs for VMs lack KubeVirt's `CPUManager` gate |
 | v2.7.2 | 0.3.0 | **Before you upgrade** and **Settings → Upgrades**; on Storage the NFS servers, the default StorageClass and the new Rook options; the guest bridge switch on Virtualization |
+| v2.7.3 | 0.3.1 | **Retry** on a failed fix retries that fix only; a removal k4all-operator refuses reads as refused; a fix that waits for its node is listed as waiting, and an upgrade that stops reads as stopping |
 
 ## Where to find it
 
@@ -62,7 +63,7 @@ What these do: [Storage (v2.7.x)](Storage-(v2.7.x)).
 
 Both are Headlamp plugins that the k4all release installs and updates, like every component.
 
-- **[Hangar](https://github.com/kalik1/hangar)**, the VM console, comes with Virtualization. It replaced kubevirt-manager in v2.7.0 (Hangar 0.1.1). k4all v2.7.2 brings Hangar 0.2.0, with the Guest and Files tabs, published ports and the console that resizes the VM's desktop. See [KubeVirt](KubeVirt#hangar-v270-and-later).
+- **[Hangar](https://github.com/kalik1/hangar)**, the VM console, comes with Virtualization. It replaced kubevirt-manager in v2.7.0 (Hangar 0.1.1). k4all v2.7.2 brings Hangar 0.2.0, with the Guest and Files tabs, published ports and the console that resizes the VM's desktop. k4all v2.7.3 brings Hangar 0.3.0, with the remote desktop (RDP) console. See [KubeVirt](KubeVirt#hangar-v270-and-later).
 - **[Cairn](https://github.com/kalik1/cairn)**, the Ceph console, comes with Rook (Cairn 0.1.1 in v2.7.0). Once k4all has created the Ceph cluster, Cairn manages it: disks, pools, daemon counts, Ceph settings. Cairn 0.1.2, in v2.7.2, shows what k4all v2.7.2 owns: the monitoring fields, the CSI image k4all picks, and that the CephFS class needs CephFS turned on in the k4all addon.
 
 ## How changes work

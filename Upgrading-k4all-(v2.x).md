@@ -49,8 +49,9 @@ Every minor release (`v2.Y.0`) is a mandatory stop: **no skipping**. Patch relea
 | v2.7.0 | minor | k4all-operator v0.6.0. [Hangar](KubeVirt#hangar-v270-and-later) replaces kubevirt-manager, optional [Rook/Ceph](Storage-(v2.7.x)) with the Cairn console, node settings, a metadata service for VMs, and the settings pages of the k4all addon 0.2.0. Every new field is optional, so the hop changes no setting. Kubernetes doesn't change. **`minFrom: v2.6.7`**: nodes on v2.6.0 – v2.6.6 take v2.6.7 first, and the plan shows both hops. |
 | v2.7.1 | patch | k4all-operator v0.6.1 and the addon 0.2.1, the fixes of v2.7.0. A Helm release that k4all did not write last keeps its values instead of losing them (`ValuesDropRefused`). `k4all-upgrade status` no longer calls a newer release a rollback. |
 | v2.7.2 | patch | Kubernetes 1.36.7, the first patch whose hops run kubeadm. k4all-operator v0.7.0: upgrade readiness, NFS StorageClasses and the default StorageClass, more Rook options (see [Storage (v2.7.x)](Storage-(v2.7.x))). Hangar 0.2.0 with its guest bridge, Cairn 0.1.2, the k4all addon 0.3.0. The preflight checks the thin pool (`maxThinPoolPercent`). **`minFrom: v2.7.0`**: a v2.7.0 node hops straight to v2.7.2. Read [Before you upgrade to v2.7.2](#before-you-upgrade-to-v272) first. |
+| v2.7.3 | patch | k4all-operator v0.7.1: **Retry** on a failed fix retries that fix only, a removal of an Unmanaged component is refused instead of marked Removed, and the ingress address is always a control plane's. The k4all addon 0.3.1, and Hangar 0.3.0 with the remote desktop (RDP) console. Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**: nodes on v2.7.0 or v2.7.1 take v2.7.2 first. The notes: [docs/release-notes/v2.7.3.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.3.md). |
 
-So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2: seven hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2.
+So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2 → v2.7.3: eight hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2 → v2.7.3.
 
 Next in the plan: v2.7.x patches that make the cluster components ready for Kubernetes 1.37, then v2.8.0 with Kubernetes 1.37 and CRI-O 1.37.
 
@@ -102,7 +103,7 @@ window:
 
 In every mode the node also follows the k4all-operator's requests.
 
-With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1, v2.7.2) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 a new Kubernetes patch: that runs in the window too.
+With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1 – v2.7.3) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 a new Kubernetes patch: that runs in the window too.
 
 On a cluster with more nodes, `mode: auto` upgrades each node on its own, in no order. Right after the bridge, on each node:
 
