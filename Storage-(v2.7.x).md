@@ -14,7 +14,7 @@ You set them on the **Storage** page of the [Headlamp plugin](Headlamp-plugin) (
 
 The installer puts 80% of the disk in the OS volume group and the rest in `vg_data`. TopoLVM makes its volumes there, in its thin pool `vg_data/thin-pool`. A TopoLVM volume lives on one node, so what uses it stays with that node. For volumes that several nodes share, or VM disks that move live, use Ceph or NFS.
 
-From v2.7.2 `fstrim.timer` trims the TopoLVM volumes every week. CSI snapshots of TopoLVM volumes are not there yet ([#134](https://github.com/gpillon/k4all/issues/134)).
+From v2.7.2 `fstrim.timer` trims the TopoLVM volumes every week. From v2.7.5 TopoLVM volumes can be snapshotted ([#134](https://github.com/gpillon/k4all/issues/134)): once the snapshot API is served (Virtualization, Rook, NFS or Velero on), k4all makes the VolumeSnapshotClass `topolvm-provisioner-snapshot`, once. A TopoLVM snapshot is a thin snapshot in the same volume group of the same node, not a backup: for backups see [Backups (v2.7.5)](Backups-(v2.7.5)).
 
 ## Rook/Ceph (v2.7.0 and later)
 

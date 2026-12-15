@@ -1,6 +1,6 @@
 # Headlamp plugin
 
-From v2.4.0 the Headlamp dashboard has a **k4all** section. It shows the state of the cluster, runs upgrades and changes the common settings, without editing YAML. From v2.7.0 Headlamp also comes with two more plugins: [Hangar](#hangar-and-cairn), the VM console, and [Cairn](#hangar-and-cairn), the Ceph console.
+From v2.4.0 the Headlamp dashboard has a **k4all** section. It shows the state of the cluster, runs upgrades and changes the common settings, without editing YAML. From v2.7.0 Headlamp also comes with two more plugins: [Hangar](#hangar-and-cairn), the VM console, and [Cairn](#hangar-and-cairn), the Ceph console. From v2.7.5, with Velero on, it also has [Cellar](#cellar-v275), the backup console.
 
 The full user guide is [docs/headlamp-plugin.md](https://github.com/gpillon/k4all/blob/main/docs/headlamp-plugin.md). Developer notes: [DESIGN.md](https://github.com/gpillon/k4all/blob/main/headlamp-plugin/DESIGN.md) and [DISTRIBUTION.md](https://github.com/gpillon/k4all/blob/main/headlamp-plugin/DISTRIBUTION.md).
 
@@ -13,6 +13,8 @@ The full user guide is [docs/headlamp-plugin.md](https://github.com/gpillon/k4al
 | v2.7.1 | 0.2.1 | Node settings says when dedicated CPUs for VMs lack KubeVirt's `CPUManager` gate |
 | v2.7.2 | 0.3.0 | **Before you upgrade** and **Settings → Upgrades**; on Storage the NFS servers, the default StorageClass and the new Rook options; the guest bridge switch on Virtualization |
 | v2.7.3 | 0.3.1 | **Retry** on a failed fix retries that fix only; a removal k4all-operator refuses reads as refused; a fix that waits for its node is listed as waiting, and an upgrade that stops reads as stopping |
+| v2.7.4 | 0.3.2 | the Latest hop of a node reads "running for N min" only while that node drains or upgrades; a node that a Stop let go reads "took N min" |
+| v2.7.5 | 0.4.0 | **Settings → Backups**: turns Velero on and sets the node agent, the default volume method and how long backups are kept, with **Open Cellar** |
 
 ## Where to find it
 
@@ -36,6 +38,7 @@ The **k4all** entry is in the sidebar. Headlamp's Node page also gets a k4all se
 | **Virtualization** (v2.7.0) | The Virtualization switch and emulation, the KubeVirt feature gates k4all turns on or off, where the VMs' EFI/TPM state lives, Hangar's node agent (and from v2.7.2 its guest bridge), the metadata service for VMs. See [KubeVirt](KubeVirt). |
 | **Node settings** (v2.7.0) | Max pods, CPU manager, reserved CPUs, topology manager, hugepages, IOMMU, the same on every node. It shows the plan before you save, then the rollout, one node at a time. |
 | **Storage** (v2.7.0) | Rook/Ceph: turn it on, which disks it takes, what to do below 3 nodes. From v2.7.2 also named devices, the Ceph CSI image, the crash collector, monitoring, CephFS, the NFS servers and the default StorageClass. See [Storage (v2.7.x)](Storage-(v2.7.x)). |
+| **Backups** (v2.7.5) | Turn Velero on or off, the node agent, the default volume method and how long backups are kept, and whether Velero can back up (`VeleroReady`). **Open Cellar** while Cellar is loaded. See [Backups (v2.7.5)](Backups-(v2.7.5)). |
 | **Components** | Every component of the release: state, versions, Helm value overrides that survive upgrades, management (Managed, Unmanaged, Removed), re-apply. Components the release removed (ingress-nginx, kubevirt-manager) are hidden unless you turn on "Show removed". |
 
 The Ingresses still on the `nginx` class have a **Switch to traefik** button: see [Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0)).
@@ -64,7 +67,11 @@ What these do: [Storage (v2.7.x)](Storage-(v2.7.x)).
 Both are Headlamp plugins that the k4all release installs and updates, like every component.
 
 - **[Hangar](https://github.com/kalik1/hangar)**, the VM console, comes with Virtualization. It replaced kubevirt-manager in v2.7.0 (Hangar 0.1.1). k4all v2.7.2 brings Hangar 0.2.0, with the Guest and Files tabs, published ports and the console that resizes the VM's desktop. k4all v2.7.3 brings Hangar 0.3.0, with the remote desktop (RDP) console. See [KubeVirt](KubeVirt#hangar-v270-and-later).
-- **[Cairn](https://github.com/kalik1/cairn)**, the Ceph console, comes with Rook (Cairn 0.1.1 in v2.7.0). Once k4all has created the Ceph cluster, Cairn manages it: disks, pools, daemon counts, Ceph settings. Cairn 0.1.2, in v2.7.2, shows what k4all v2.7.2 owns: the monitoring fields, the CSI image k4all picks, and that the CephFS class needs CephFS turned on in the k4all addon.
+- **[Cairn](https://github.com/kalik1/cairn)**, the Ceph console, comes with Rook (Cairn 0.1.1 in v2.7.0). Once k4all has created the Ceph cluster, Cairn manages it: disks, pools, daemon counts, Ceph settings. Cairn 0.1.2, in v2.7.2, shows what k4all v2.7.2 owns: the monitoring fields, the CSI image k4all picks, and that the CephFS class needs CephFS turned on in the k4all addon. Cairn 0.3.0, in v2.7.5, can expose an object store outside the cluster: an Ingress `s3-<store>` of k4all's IngressClass, by default on `s3-<store>.<ingress domain>`.
+
+## Cellar (v2.7.5)
+
+**[Cellar](https://github.com/kalik1/cellar)** is Velero's console in Headlamp (`/backup`). It comes with Velero (`features.velero`, off by default) and goes with it. It covers storage locations, schedules, backups, restores, VMs and volumes. Its roles are `cellar-viewer`, `cellar-operator` and `cellar-admin`: see [Backups (v2.7.5)](Backups-(v2.7.5)) for how to bind them.
 
 ## How changes work
 
