@@ -6,14 +6,17 @@ This repository is dedicated to documenting and guiding the setup and configurat
 
 ## Upgrades and v2.x news
 
-The current release is **v2.7.5** (Kubernetes 1.36.7). Nodes on v2.7.0 or v2.7.1 take v2.7.2 first: before that hop, read [Before you upgrade to v2.7.2](Upgrading-k4all-(v2.x)#before-you-upgrade-to-v272).
+The current release is **v2.7.7** (Kubernetes 1.36.8). Nodes on v2.7.0 or v2.7.1 take v2.7.2 first: before that hop, read [Before you upgrade to v2.7.2](Upgrading-k4all-(v2.x)#before-you-upgrade-to-v272). v2.7.7 fixes high and critical security advisories: see [The hop into v2.7.7](Upgrading-k4all-(v2.x)#the-hop-into-v277).
 
-- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder up to v2.7.5, `k4all-upgrade`, upgrades from Headlamp, upgrade readiness
+- **[Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x))**: the v2.2.4 bridge, the release ladder up to v2.7.7, `k4all-upgrade`, upgrades from Headlamp, upgrade readiness
+- **[Node network (v2.7.7)](Node-network-(v2.7.7))**: bridges, VLAN networks, tests and firewall ports on the nodes, from Headlamp
+- **[Hosted clusters (v2.7.6)](Hosted-clusters-(v2.7.6))**: Kubernetes clusters inside this one with Cloister, optional, and from v2.7.7 in Headlamp's own list
+- **[Nodes that are VMs](Upgrading-k4all-(v2.x)#nodes-that-are-vms-the-qemu-guest-agent)**: the QEMU guest agent in the node image (v2.7.7)
 - **[Storage (v2.7.x)](Storage-(v2.7.x))**: TopoLVM, Rook/Ceph, NFS StorageClasses and the default StorageClass
 - **[Backups (v2.7.5)](Backups-(v2.7.5))**: Velero, optional, with the Cellar console in Headlamp
-- **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0), with Hangar and Cairn (from v2.7.0), and Cellar (from v2.7.5)
-- **[KubeVirt](KubeVirt)**: Hangar replaces kubevirt-manager (v2.7.0), Hangar's guest bridge (v2.7.2), the remote desktop console (v2.7.3)
-- **[MetalLB Configuration](MetalLB-Configuration)**: the ingress pool, and no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
+- **[Headlamp plugin](Headlamp-plugin)**: the k4all section in the dashboard (from v2.4.0), with Hangar and Cairn (from v2.7.0), Cellar (from v2.7.5), Cloister and Galleria (from v2.7.6), and the Network page (from v2.7.7)
+- **[KubeVirt](KubeVirt)**: Hangar replaces kubevirt-manager (v2.7.0), Hangar's guest bridge (v2.7.2), the remote desktop console (v2.7.3), image uploads through the ingress (v2.7.6)
+- **[MetalLB Configuration](MetalLB-Configuration)**: the ingress pool, announcing from control planes (v2.7.6), and no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
 - **[How to Scale your Cluster](How-to-Scale-your-Cluster)**: an API endpoint name must resolve on every node, the step before v2.7.2 for one control plane with Cilium
 - **[Moving from ingress-nginx to Traefik (v2.4.0)](Moving-from-ingress-nginx-to-Traefik-(v2.4.0))**: what changes, and how to move your Ingresses
 - **[Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters)**: read it before the bridge
@@ -27,7 +30,7 @@ The current release is **v2.7.5** (Kubernetes 1.36.7). Nodes on v2.7.0 or v2.7.1
 - **[How to Scale your Cluster](How-to-Scale-your-Cluster)**: HA modes, joining control plane and worker nodes, multi-node upgrades
 - **[Removing a Node](Removing-a-Node)**: take a node out of the cluster and out of etcd
 - **[MetalLB Configuration](MetalLB-Configuration)**: Instructions for configuring MetalLB to manage Load Balancers in your cluster.
-- **[Creating a VLAN with OVS CNI](Creating-a-VLAN-with-OVS-CNI)**: Guides on how to implement advanced virtual networking with Multus and OVS CNI.
+- **[Creating a VLAN with OVS CNI](Creating-a-VLAN-with-OVS-CNI)**: Guides on how to implement advanced virtual networking with Multus and OVS CNI. From v2.7.7 the [Network page](Node-network-(v2.7.7)) does it from Headlamp.
 - **[KubeVirt](KubeVirt)**: Manage Your VMS :)
 - **[Proxy Setup](Proxy-Configuration)**: Configure node-wide proxy
 - **[Kubernetes updates](Kubernetes-updates)** (*v1 (Fedora CoreOS) only*): How to update kubernetes minor version (not patch!). On v2.x see [Upgrading k4all (v2.x)](Upgrading-k4all-(v2.x)).

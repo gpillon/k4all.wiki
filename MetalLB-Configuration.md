@@ -34,6 +34,22 @@ Traefik's dedicated IP (`spec.ingress.traefik.dedicatedIP`) comes from MetalLB's
 
 For your own LoadBalancer Services, use a pool of your own, as above.
 
+## Clusters of control planes only (v2.7.6 and later)
+
+kubeadm labels control-plane nodes `node.kubernetes.io/exclude-from-external-load-balancers`, and MetalLB announces no address from a node with that label. On a cluster with no worker, a single node included, a LoadBalancer address (a dedicated ingress IP too) answered on the node but not from the network.
+
+From v2.7.6 (k4all-operator v0.7.4) MetalLB announces from control-plane nodes when it has to:
+
+| `spec.networking.loadBalancer.announceFromControlPlane` | MetalLB announces from control-plane nodes |
+|---|---|
+| left out (**Automatic** in Headlamp) | while no node outside the control plane can run pods |
+| `true` | always |
+| `false` | never |
+
+It is also in Headlamp, in **Settings → Networking → Load balancer (MetalLB)**. After the upgrade, addresses that answered only on the node can answer from the network: set `false` before the upgrade to keep the old behaviour. Cilium's L2 announcements are not concerned.
+
+More: [docs/networking.md, LoadBalancer addresses from the control plane](https://github.com/gpillon/k4all/blob/main/docs/networking.md#loadbalancer-addresses-from-the-control-plane).
+
 ## Cilium clusters: no CiliumLoadBalancerIPPool with the ingress's dedicated IP (until v2.8.0)
 
 On a cluster with Cilium where Traefik has a dedicated IP, **don't create a CiliumLoadBalancerIPPool** ([#176](https://github.com/gpillon/k4all/issues/176), until v2.8.0). As soon as any such pool exists, Cilium's LB IPAM takes Traefik's Service too, and MetalLB and Cilium fight over it: the ingress address comes and goes many times a second, and requests to it fail. A LoadBalancer Service of yours without a class flaps between the two as well.

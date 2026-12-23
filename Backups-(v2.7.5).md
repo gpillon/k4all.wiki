@@ -26,7 +26,7 @@ k4all installs:
 - Velero, in the namespace `velero`, with its node agent;
 - the plugin for S3 storage (Ceph's object store, MinIO, AWS);
 - with Virtualization on, KubeVirt's plugin for VMs;
-- the [Cellar](Headlamp-plugin#cellar-v275) console in Headlamp, with its roles.
+- the [Cellar](Headlamp-plugin#cellar-v275) console in Headlamp, with its roles. From v2.7.7 (Cellar 0.1.1) its page shows how far the install is, and opens when it is done.
 
 ## Where backups go
 

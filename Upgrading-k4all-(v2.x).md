@@ -52,8 +52,10 @@ Every minor release (`v2.Y.0`) is a mandatory stop: **no skipping**. Patch relea
 | v2.7.3 | patch | k4all-operator v0.7.1: **Retry** on a failed fix retries that fix only, a removal of an Unmanaged component is refused instead of marked Removed, and the ingress address is always a control plane's. The k4all addon 0.3.1, and Hangar 0.3.0 with the remote desktop (RDP) console. Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**: nodes on v2.7.0 or v2.7.1 take v2.7.2 first. The notes: [docs/release-notes/v2.7.3.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.3.md). |
 | v2.7.4 | patch | The first node patch: a new image with fixes and Fedora's package updates. k4all-operator v0.7.2 and the addon 0.3.2. With firewalld on, pods on different nodes can talk again (#224). The readiness check names a VM that a drain may preempt (k4all-operator#118). An upgrade no longer waits the whole settle time for a budget that selects no pod. Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**: a v2.7.2 node skips v2.7.3. The notes: [docs/release-notes/v2.7.4.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.4.md). |
 | v2.7.5 | patch | k4all-operator v0.7.3, the addon 0.4.0 and Cairn 0.3.0. Optional [backups with Velero](Backups-(v2.7.5)), with the Cellar console. Velero is off by default, and the hop does not install it. Also: snapshots of TopoLVM volumes, the ingress IP and domain in the ClusterConfig status, and Cairn can expose an object store outside the cluster. A node patch: Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**: nodes on v2.7.2, v2.7.3 or v2.7.4 hop straight to it. The notes: [docs/release-notes/v2.7.5.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.5.md). |
+| v2.7.6 | patch | k4all-operator v0.7.4, the addon 0.5.0 and Hangar 0.3.1. Two optional features, off by default and not installed by the hop: [hosted clusters with Cloister](Hosted-clusters-(v2.7.6)) and the [Galleria application store](Headlamp-plugin#cloister-and-galleria-v276). Image uploads from Hangar work again (k4all-operator#138). On clusters of control planes only, [MetalLB announces from the control plane](MetalLB-Configuration#clusters-of-control-planes-only-v276-and-later). A node patch: Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**. The notes: [docs/release-notes/v2.7.6.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.6.md). |
+| v2.7.7 | patch | Kubernetes 1.36.8, so the hop runs kubeadm. Security fixes in Kubernetes, crun, runc, Argo CD (3.6.7) and Rook (1.21.4, with Ceph v20.2.5). k4all-operator v0.7.5 and the addon 0.6.0 with the [Network page](Node-network-(v2.7.7)). The QEMU guest agent on nodes that are VMs. Cloister 0.1.5, with hosted clusters in Headlamp's own list, and Cellar 0.1.1. A node patch. **`minFrom: v2.7.2`**: nodes on v2.7.2 to v2.7.6 hop straight to it. Read [The hop into v2.7.7](#the-hop-into-v277) first. The notes: [docs/release-notes/v2.7.7.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.7.md). |
 
-So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2 → v2.7.5: eight hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2 → v2.7.5.
+So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2 → v2.7.7: eight hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2 → v2.7.7.
 
 Next in the plan: v2.7.x patches that make the cluster components ready for Kubernetes 1.37, then v2.8.0 with Kubernetes 1.37 and CRI-O 1.37.
 
@@ -105,7 +107,7 @@ window:
 
 In every mode the node also follows the k4all-operator's requests.
 
-With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1 – v2.7.5) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 a new Kubernetes patch: that runs in the window too.
+With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1 – v2.7.7) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 and v2.7.7 a new Kubernetes patch: that runs in the window too.
 
 On a cluster with more nodes, `mode: auto` upgrades each node on its own, in no order. Right after the bridge, on each node:
 
@@ -173,6 +175,39 @@ A single node is not drained, so it is never held. On a cluster with more nodes,
 In a ClusterUpgrade into v2.7.2 itself, k4all-operator v0.6.1 still drives the bootstrap node, and drains it without the check. From the bootstrap node's sync on, v0.7.0 checks each of the other nodes before its cordon. With Rook, the first thing that holds them is usually Ceph, while the same sync rolls every Ceph daemon again: the nodes wait until Ceph is healthy.
 
 More: [docs/upgrades.md, Before you upgrade](https://github.com/gpillon/k4all/blob/main/docs/upgrades.md#before-you-upgrade-from-v272) (the API, for kubectl) and [docs/headlamp-plugin.md, Before you upgrade](https://github.com/gpillon/k4all/blob/main/docs/headlamp-plugin.md#before-you-upgrade-from-v272).
+
+## The hop into v2.7.7
+
+v2.7.7 is a patch. Nodes in `mode: auto` take it in their window; otherwise use `sudo k4all-upgrade run` or a ClusterUpgrade. Nodes on v2.7.0 or v2.7.1 take v2.7.2 first. The full notes: [docs/release-notes/v2.7.7.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.7.md).
+
+### Why take it
+
+- **Kubernetes 1.36.8** fixes two high advisories, CVE-2026-126533 and CVE-2026-124275. Clusters made with kubeadm, as k4all's are, are affected by the first.
+- **crun and runc** (CVE-2026-133553, CVE-2026-151720): a container that shares a volume with another one could make the runtime write to files of the host.
+- **Argo CD 3.6.7** fixes two critical advisories: a Git repository that Argo CD reads could run commands in its repo-server. Only clusters with `features.argocd` on run it.
+- **Rook 1.21.4** fixes four high advisories.
+
+### What the hop does
+
+- **It runs kubeadm before the reboot**, unlike the hops into v2.7.3 to v2.7.6: `kubeadm upgrade apply v1.36.8` on the bootstrap node, `kubeadm upgrade node` on the others. Each control plane restarts its static pods once. With one control plane, the API server is away for a moment before the reboot too.
+- **`bootc rollback` does not take the control plane back**: the kubelet goes back to 1.36.7 and the control plane stays on 1.36.8. Kubernetes supports that.
+- **With Rook on, Ceph's daemons restart**, one after the other. On a cluster of several nodes the next node waits until Ceph is healthy again, which can take many minutes on slow disks. With pools of one copy, the volumes with data on an OSD wait while it restarts.
+- **Coming from v2.7.2 to v2.7.5**, the hop also brings v2.7.6: on a cluster of control planes only, MetalLB may [start announcing from them](MetalLB-Configuration#clusters-of-control-planes-only-v276-and-later).
+
+### Check these
+
+- **Argo CD and Helm charts**: a chart whose `values.schema.json` has a `$ref` to a URL or to another file no longer renders (`external schema $ref resolution is not supported`). Fix the chart, or set `spec.source.helm.skipSchemaValidation: true` on the Application. If you set `resource.selectors`, resources it filters out are now left out on the Git side too.
+- **Control planes that joined before v2.7.7**, with kube-vip: they don't have the cluster's HA settings in their own `/etc/k4all-config.yaml`. On each one, after the hop: `sudo k4all-upgrade kube-vip-manifest --write --save-ha`. Those that join from v2.7.7 on get them by themselves.
+- **Cloister's physical machines** need [`cloister-boot.yaml` of v0.1.5](Hosted-clusters-(v2.7.6)#nodes), applied by hand.
+- **The roles of `rbac.yaml`** (`k4all-viewer`, `k4all-editor`): [apply the file again](Headlamp-plugin#users-other-than-admin).
+
+### Nodes that are VMs: the QEMU guest agent
+
+From v2.7.7 the node image has qemu-guest-agent. This is about k4all nodes that are VMs themselves, not about the VMs that run on k4all. The agent starts only in a VM that has its virtio port (Proxmox's **QEMU Guest Agent** option, KubeVirt, OpenStack). On bare metal it never runs.
+
+- The hypervisor sees the node's IP addresses, can shut it down cleanly, and can freeze its filesystems for a backup.
+- It cannot run commands on the node: k4all blocks `guest-exec`, the file calls, and adding or removing SSH keys. Setting a user's password stays allowed. To change the list, set `QEMU_GA_ARGS` in `/etc/sysconfig/qemu-ga`.
+- **On a VM that already has the option on**, the hypervisor starts using the agent after the reboot. On Proxmox, shutdown goes through it, and a backup freezes the node's filesystems, etcd's included, while it starts. If you do not want that, turn off **Freeze/thaw guest filesystems on backup** (`freeze-fs-on-backup`) in the VM's agent options. This was not tried on a node with etcd under load, nor with Ceph volumes mounted.
 
 ## What to expect
 

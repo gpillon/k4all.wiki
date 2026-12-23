@@ -77,7 +77,16 @@ Windows guests were not tested with the Guest and Files tabs and the console res
 
 The guide: [docs/guest-bridge.md](https://github.com/gpillon/k4all/blob/main/docs/guest-bridge.md), *The remote desktop*.
 
+### Hangar 0.3.1 (v2.7.6)
+
+The routes of a Linux guest show again, as `ip route` lists them ([kalik1/hangar#74](https://github.com/kalik1/hangar/issues/74)).
+
 ## Upload n image
+
+From v2.7.6 image uploads from Hangar work again ([k4all-operator#138](https://github.com/gpillon/k4all-operator/issues/138)). k4all-operator publishes CDI's upload proxy through Traefik as `cdi-uploadproxy.<ingress domain>` (HTTPS only), unless you set CDI's `uploadProxyURLOverride` or an Ingress of your own.
+
+With virtctl:
+
 ```bash
 curl -O https://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
 virtctl image-upload dv cirros --size=30000000 --image-path=cirros-0.6.2-x86_64-disk.img --insecure
