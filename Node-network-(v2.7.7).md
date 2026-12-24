@@ -75,7 +75,7 @@ When a bridge takes the main interface of a control plane, the API address must 
 |---|---|
 | kube-vip, with `cluster.ha.interface: auto` (the default) | k4all moves the API address, one control plane at a time |
 | kube-vip on an interface set by hand | refused: use free NICs, or first set `cluster.ha.interface` to `auto` |
-| keepalived | refused: use free NICs, or put the bridge on worker nodes only |
+| keepalived (gone in v2.8.0) | refused: use free NICs, or put the bridge on worker nodes only |
 
 ### Cilium
 
@@ -97,7 +97,7 @@ To read the firewall, k4all-operator runs a short privileged pod on each node, i
 ## Limits
 
 - The API address itself cannot be changed from the console.
-- `features.ovsBridge` does not move the API address. Don't turn it on or off on a running cluster, and don't change `networking.cni.type`: k4all-operator does not carry out these changes safely ([k4all-operator#145](https://github.com/gpillon/k4all-operator/issues/145)).
+- `features.ovsBridge` does not move the API address. Don't turn it on or off on a running cluster, and don't change `networking.cni.type`: up to k4all v2.7.8, k4all-operator does not carry out these changes safely ([k4all-operator#145](https://github.com/gpillon/k4all-operator/issues/145)); from v2.8.0 it refuses them and changes nothing.
 - With firewalld running and no rule, what the page says of a node's firewall is from the last time it was read, usually when k4all-operator started.
 
 ## What was not tested
@@ -108,6 +108,6 @@ Not tested on real nodes:
 
 - worker nodes (their order in the rollout has unit tests only);
 - several nodes with Calico;
-- keepalived;
+- keepalived (gone in v2.8.0);
 - two bridges on main interfaces at the same time;
 - a change that stays stopped until its 15 minutes end.

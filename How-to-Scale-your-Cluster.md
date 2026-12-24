@@ -20,10 +20,6 @@ During installation you can choose one of these HA modes:
   - From v2.4.0 kube-vip also announces Traefik's dedicated IP: see [MetalLB Configuration](MetalLB-Configuration).
   - On v2.0 – v2.2.3, read [Known issue: kube-vip on HA clusters (v2.0–v2.2.3)](Known-issue-kube-vip-on-HA-clusters).
 
-- **[keepalived](https://www.keepalived.org/)**
-  Uses [keepalived](https://www.keepalived.org/) to manage virtual IPs.
-  > **Note:** This mode is not recommended and may be removed in a future release.
-
 - **External Load Balancer**
   Use your own load balancer: keep the HA mode at `none` and set the API endpoint by hand ("Custom API endpoint" in the installer, `spec.cluster.customApiEndPoint` in the config).
 
@@ -33,7 +29,7 @@ During installation you can choose one of these HA modes:
 
 1. **Bootstrapping the Cluster**
    - Install the first node from the `k4all-bootstrap` ISO (unattended, default settings: no HA) or from the `k4all-attended` ISO.
-   - The attended ISO shows the standard Anaconda screens plus a **K4All** screen. There you pick the node role, the CNI and the **High Availability** mode (None, Keepalived, KubeVIP). For HA, also fill in **Control Plane VIP** (a free IP on the same subnet) and **VIP Subnet Size**.
+   - The attended ISO shows the standard Anaconda screens plus a **K4All** screen. There you pick the node role, the CNI and the **High Availability** mode (None, KubeVIP). For HA, also fill in **Control Plane VIP** (a free IP on the same subnet) and **VIP Subnet Size**.
    - With a kickstart, the same settings are options of the K4All addon, for example:
      ```
      %addon com_k4all_installer --role=bootstrap --ha=kubevip --api-control-endpoint=<VIP> --api-control-endpoint-subnet=24
@@ -50,7 +46,7 @@ During installation you can choose one of these HA modes:
    - How to download and unpack them: see [Which ISO](https://github.com/gpillon/k4all#which-iso) in the README.
 
 3. **Generating Join Commands**
-   - Once the bootstrap node is running, use the `generate_join.sh` script to generate a join command for additional nodes.
+   - Once the bootstrap node is running, use the `generate_join.sh` script on any control plane to generate a join command for additional nodes.
    - The script supports two modes:
      - **worker:** for adding worker nodes.
      - **control:** for adding additional control plane nodes.
@@ -61,7 +57,7 @@ During installation you can choose one of these HA modes:
    - On the new node, run `join_cluster.sh` (different for worker and control nodes) with the join command as the argument.
    - The script decodes the join command, executes it, and sets up the kubeconfig. On control nodes it also removes the scheduling taint and, on HA kube-vip clusters, writes kube-vip.
 
-> **Joining is still by hand in v2.7.2**: `generate_join.sh` on the bootstrap node, then `join_cluster.sh` on the new node. A declarative (unattended) join comes when it is ready; no release is planned for it yet.
+> **Joining is still by hand in v2.7.2**: `generate_join.sh` on any control plane, then `join_cluster.sh` on the new node. A declarative (unattended) join comes when it is ready; no release is planned for it yet.
 
 ---
 
@@ -82,7 +78,7 @@ spec:
     customApiEndPoint: ""            # external load balancer: its address
     ha:
       interface: auto                # network interface for the VIP ("auto": the default route)
-      type: none                     # none | keepalived | kubevip
+      type: none                     # none | kubevip
       apiControlEndpoint: ""         # the VIP
       apiControlEndpointSubnetSize: ""
 ```
@@ -97,7 +93,7 @@ The cluster's API endpoint is the address that every kubeconfig and the join com
 
 | Setting | Endpoint |
 |---|---|
-| `ha.type: kubevip` or `keepalived` | the VIP |
+| `ha.type: kubevip` | the VIP |
 | `customApiEndPoint` | that name or address |
 | `apiEndPointUseHostName: true` | the bootstrap node's name (`hostname -f`) |
 | none of these (the default) | the bootstrap node's address |
@@ -118,7 +114,7 @@ All scripts are in the system `PATH` for easy access.
 
 ### `generate_join.sh`
 
-This script generates a join command that is used by new nodes to join the cluster. Run it on the bootstrap node.
+This script generates a join command that is used by new nodes to join the cluster. Run it on any control plane.
 
 - **Usage:**
   ```bash
@@ -212,10 +208,10 @@ To remove a node, see [Removing a Node](Removing-a-Node).
   The first node in the cluster, installed from the bootstrap or attended ISO, and responsible for generating join tokens.
 
 - **Join Process:**
-  Use `generate_join.sh` on the bootstrap node to generate a join command. Then, run `join_cluster.sh` on new nodes (installed from the control or worker ISO) to add them to the cluster. Joining is still by hand in v2.7.2. With a name as the API endpoint, the name must resolve on every node.
+  Use `generate_join.sh` on any control plane to generate a join command. Then, run `join_cluster.sh` on new nodes (installed from the control or worker ISO) to add them to the cluster. Joining is still by hand in v2.7.2. With a name as the API endpoint, the name must resolve on every node.
 
 - **HA Modes:**
-  Choose your HA mode (kubevip, keepalived, or external load balancer) at install time, on the bootstrap node. From v2.4.0 kube-vip runs on every control plane.
+  Choose your HA mode (kubevip or external load balancer) at install time, on the bootstrap node. From v2.4.0 kube-vip runs on every control plane.
 
 - **Upgrades:**
   One node at a time. From v2.4.0 a ClusterUpgrade does the cordon and drain for you. Use three control planes for real HA.

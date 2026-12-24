@@ -54,10 +54,12 @@ Every minor release (`v2.Y.0`) is a mandatory stop: **no skipping**. Patch relea
 | v2.7.5 | patch | k4all-operator v0.7.3, the addon 0.4.0 and Cairn 0.3.0. Optional [backups with Velero](Backups-(v2.7.5)), with the Cellar console. Velero is off by default, and the hop does not install it. Also: snapshots of TopoLVM volumes, the ingress IP and domain in the ClusterConfig status, and Cairn can expose an object store outside the cluster. A node patch: Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**: nodes on v2.7.2, v2.7.3 or v2.7.4 hop straight to it. The notes: [docs/release-notes/v2.7.5.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.5.md). |
 | v2.7.6 | patch | k4all-operator v0.7.4, the addon 0.5.0 and Hangar 0.3.1. Two optional features, off by default and not installed by the hop: [hosted clusters with Cloister](Hosted-clusters-(v2.7.6)) and the [Galleria application store](Headlamp-plugin#cloister-and-galleria-v276). Image uploads from Hangar work again (k4all-operator#138). On clusters of control planes only, [MetalLB announces from the control plane](MetalLB-Configuration#clusters-of-control-planes-only-v276-and-later). A node patch: Kubernetes doesn't change and the hop runs no kubeadm. **`minFrom: v2.7.2`**. The notes: [docs/release-notes/v2.7.6.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.6.md). |
 | v2.7.7 | patch | Kubernetes 1.36.8, so the hop runs kubeadm. Security fixes in Kubernetes, crun, runc, Argo CD (3.6.7) and Rook (1.21.4, with Ceph v20.2.5). k4all-operator v0.7.5 and the addon 0.6.0 with the [Network page](Node-network-(v2.7.7)). The QEMU guest agent on nodes that are VMs. Cloister 0.1.5, with hosted clusters in Headlamp's own list, and Cellar 0.1.1. A node patch. **`minFrom: v2.7.2`**: nodes on v2.7.2 to v2.7.6 hop straight to it. Read [The hop into v2.7.7](#the-hop-into-v277) first. The notes: [docs/release-notes/v2.7.7.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.7.md). |
+| v2.7.8 | patch | v2.7.7 with one more check: a hop into v2.8.0 does not start while the node finds keepalived. Nothing else changes. **`minFrom: v2.7.2`**: nodes on v2.7.2 to v2.7.7 hop straight to it. The notes: [docs/release-notes/v2.7.8.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.7.8.md). |
+| v2.8.0 | minor | keepalived is gone: with keepalived, [move to kube-vip](Keepalived-to-kube-vip) first. KubeVirt 1.10, CDI 1.67, Traefik 3.8 and k4all-operator v0.8.0. Old container images leave the node after a hop. Later releases can be cluster patches: new components with no reboot. Kubernetes stays on 1.36.8. **`minFrom: v2.7.8`**. The notes: [docs/release-notes/v2.8.0.md](https://github.com/gpillon/k4all/blob/main/docs/release-notes/v2.8.0.md). |
 
-So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2 → v2.7.7: eight hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2 → v2.7.7.
+So a node on v2.2.4 goes v2.3.0 → v2.4.0 → v2.5.0 → v2.6.0 → v2.6.7 → v2.7.0 → v2.7.2 → v2.7.8 → v2.8.0: nine hops, one reboot each. A node on v2.6.1 goes v2.6.7 → v2.7.0 → v2.7.2 → v2.7.8 → v2.8.0.
 
-Next in the plan: v2.7.x patches that make the cluster components ready for Kubernetes 1.37, then v2.8.0 with Kubernetes 1.37 and CRI-O 1.37.
+Next in the plan: v2.8.1, the first cluster patch, with new versions of Cilium, Rook with Ceph, cert-manager, Headlamp and metrics-server, and no reboot. Then v2.9.0 with Kubernetes 1.37 and CRI-O 1.37.
 
 The notes of each release are on the [Releases](https://github.com/gpillon/k4all/releases) page, and from v2.7.0 also in the repo, in [docs/release-notes](https://github.com/gpillon/k4all/tree/main/docs/release-notes).
 
@@ -107,7 +109,7 @@ window:
 
 In every mode the node also follows the k4all-operator's requests.
 
-With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1 – v2.7.7) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 and v2.7.7 a new Kubernetes patch: that runs in the window too.
+With the default policy the minor releases wait for you, and the patches (v2.6.1 – v2.6.7, v2.7.1 – v2.7.8) install by themselves in the window. A patch can also bring a new k4all-operator, and v2.7.2 and v2.7.7 a new Kubernetes patch: that runs in the window too.
 
 On a cluster with more nodes, `mode: auto` upgrades each node on its own, in no order. Right after the bridge, on each node:
 

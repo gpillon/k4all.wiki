@@ -26,7 +26,7 @@ The full details are in [docs/upgrades.md, Ingress: Traefik](https://github.com/
 - The ingress settings are now `spec.ingress.traefik` in the ClusterConfig: `dedicatedIP` and `isDefault`. Clusters installed before v2.4.0 have `spec.ingress.nginx`, which moves to `spec.ingress.traefik` with the same values. You don't have to do anything:
   - on each node, `k4all-migrate-config.sh` moves it in `/etc/k4all-config.yaml` at the first boot of v2.4.0. The file as it was stays in `/etc/k4all-config.yaml.ingress-nginx.migrated`;
   - the k4all-operator moves it in the ClusterConfig during the v2.4.0 sync.
-- Kickstart: `--ingress-traefik-ip`, `--no-ingress-traefik` and `--ingress-default=traefik|cilium`. The old `--ingress-nginx*` options are still accepted.
+- Kickstart: `--ingress-traefik-ip`, `--no-ingress-traefik` and `--ingress-default=traefik|cilium`. The old `--ingress-nginx*` options are refused from v2.8.0.
 - On HA clusters with kube-vip, Traefik's dedicated IP is announced by kube-vip, not MetalLB. See [MetalLB Configuration](MetalLB-Configuration).
 
 ## Your Ingresses of class `nginx` keep working

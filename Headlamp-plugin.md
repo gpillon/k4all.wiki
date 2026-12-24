@@ -113,7 +113,8 @@ Controls a user may not use are disabled, with the reason. The crash collector's
 
 ## What it doesn't do (yet)
 
-- **Switching the CNI** (Calico, Cilium) and **turning the OVS bridge on or off**. These are read-only, marked "coming with k4all-operator v0.8.0". The same rows become editable once the cluster runs that operator. Don't change them in the ClusterConfig of a running cluster either: k4all-operator does not carry out these changes safely ([k4all-operator#145](https://github.com/gpillon/k4all-operator/issues/145)).
+- **Switching the CNI** (Calico, Cilium) on a running cluster. The CNI is chosen at installation. From k4all v2.8.0, Settings shows the CNI that runs, and k4all-operator v0.8.0 refuses a change: it removes nothing, and the page shows why, with **Put the type back**. On older versions don't change it in the ClusterConfig either: k4all-operator does not carry out the change safely ([k4all-operator#145](https://github.com/gpillon/k4all-operator/issues/145)). The switch is planned for the next release of k4all-operator.
+- **Turning the OVS bridge on or off** in Settings. `features.ovsBridge.enabled` only says what an installation starts with. k4all-operator v0.8.0 refuses a change on a running cluster.
 - **Install-time settings** (pod and service networks, API endpoint, HA, firewalld, proxy). They're shown read-only, with the reason.
 - **Running a hop on a node directly.** The plugin sets the ClusterUpgrade target; the k4all-operator and `k4all-upgrade` on each node do the rest. When a node gets stuck, the fix is on the node: the page shows the commands to run.
 - **Editing component versions or values in the ReleaseManifest.** The next release sync would overwrite them. Use the Helm value overrides in **Components**: they survive upgrades.
