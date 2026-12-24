@@ -36,7 +36,7 @@ kubectl get clusterconfig k4all-cluster-config -o jsonpath='{.spec.cluster.ha}{"
 
 With `"type":"kubevip"` or `"type":"none"` this page is not for you.
 
-**Every node on v2.7.7 or later.** `sudo k4all-upgrade status` says it in its first line (`Release:   v2.7.7`). Bring older nodes there first: the commands below need it.
+**Every node on v2.7.7 or later.** `sudo k4all-upgrade status` says it in its first line (`Release:   v2.7.7`). Bring older nodes there first.
 
 **What to have at hand:**
 
@@ -152,18 +152,14 @@ sudo k4all-upgrade kube-vip-manifest | grep -A1 -e 'name: vip_interface' -e 'nam
 Then write it:
 
 ```bash
-sudo k4all-upgrade kube-vip-manifest --write --save-ha
+sudo k4all-upgrade kube-vip-manifest --write
 ```
 
 ```
 [k4all-upgrade] kube-vip: wrote /etc/kubernetes/manifests/kube-vip.yaml (v1.3.1, interface ovs-bridge)
 ```
 
-On a control plane that joined the cluster, `--save-ha` also writes the cluster's HA settings into the node's `/etc/k4all-config.yaml`, which had none, and says so:
-
-```
-[k4all-upgrade] /etc/k4all-config.yaml has the cluster's HA settings (kube-vip, 192.0.2.10)
-```
+This writes kube-vip's pod only. The node's own `/etc/k4all-config.yaml` is for step 5.
 
 The kubelet starts the pod by itself, within a minute. kube-vip's image ships with the node image. Wait for it:
 
@@ -251,21 +247,15 @@ On every node where keepalived was `enabled` or `active`. **The node that holds 
 
 ```bash
 sudo systemctl disable --now keepalived
-sudo yq -i '.spec.cluster.ha.type = "kubevip"' /etc/k4all-config.yaml
-```
-
-The first line turns the service off, now and at the next boots. The second one is for the node's own settings, which still say `keepalived` where the installer set it up. Then:
-
-```bash
 systemctl is-enabled keepalived; systemctl is-active keepalived
-sudo yq '.spec.cluster.ha.type' /etc/k4all-config.yaml
 ```
 
 ```
 disabled
 inactive
-kubevip
 ```
+
+The service is off, now and at the next boots.
 
 `/etc/keepalived/keepalived.conf` stays where it is. Nothing reads it while the service is off, and it is the way back.
 
@@ -283,6 +273,23 @@ Only kube-vip's entry is left. If the line is missing, look again after a few se
 
 ```bash
 sudo crictl ps -q --name kube-vip | xargs -r sudo crictl stop
+```
+
+### 5. The node's own settings, on every control plane
+
+Every node has its own copy of the HA settings, in `/etc/k4all-config.yaml`. `k4all-upgrade` reads it when the API does not answer. The installer asks for these settings on the bootstrap node only: there the file still says `keepalived`, and on a control plane that joined it usually says `none`, with no address.
+
+On **every control plane**, also where keepalived never ran, write the three settings as the ClusterConfig has them (the address and the interface you saw in [Before you start](#before-you-start)):
+
+```bash
+sudo yq -i '.spec.cluster.ha.type = "kubevip" | .spec.cluster.ha.apiControlEndpoint = "192.0.2.10" | .spec.cluster.ha.interface = "auto"' /etc/k4all-config.yaml
+sudo yq '.spec.cluster.ha.type, .spec.cluster.ha.apiControlEndpoint, .spec.cluster.ha.interface' /etc/k4all-config.yaml
+```
+
+```
+kubevip
+192.0.2.10
+auto
 ```
 
 ## Check
@@ -322,7 +329,11 @@ On every node, workers too:
 sudo yq '.spec.cluster.ha.type' /etc/k4all-config.yaml
 ```
 
-No node may print `keepalived`: where one does, set it as in step 4 (the `yq -i` line). The control planes print `kubevip`; if one still prints `none`, run `sudo k4all-upgrade kube-vip-manifest --write --save-ha` there again and read what it says. A worker usually prints `none`, and that is fine.
+No node may print `keepalived`. The control planes print `kubevip`: where one does not, do step 5 there. A worker usually prints `none`, and that is fine; if a worker prints `keepalived`, set the type there:
+
+```bash
+sudo yq -i '.spec.cluster.ha.type = "kubevip"' /etc/k4all-config.yaml
+```
 
 With a dedicated IP, also the two commands at the end of step 3.
 
